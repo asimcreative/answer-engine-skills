@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product Page Answer Readiness: free agent skill | Answer Engine Skills</title>
+<meta name="description" content="Prepares e-commerce and SaaS product pages so answer engines can state the product's price, key specs, who it suits, availability, shipping and return terms...">
+<meta name="author" content="Muhammad Asim Saleem">
+<link rel="canonical" href="https://asimcreative.github.io/answer-engine-skills/skill/product-page-answer-readiness/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Answer Engine Skills">
+<meta property="og:title" content="Product Page Answer Readiness: free agent skill | Answer Engine Skills">
+<meta property="og:description" content="Prepares e-commerce and SaaS product pages so answer engines can state the product's price, key specs, who it suits, availability, shipping and return terms correctly, using a plain-text summary, a...">
+<meta property="og:url" content="https://asimcreative.github.io/answer-engine-skills/skill/product-page-answer-readiness/">
+<meta property="og:image" content="https://asimcreative.github.io/answer-engine-skills/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Answer Engine Skills: 18 free agent skills">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://asimcreative.github.io/answer-engine-skills/social.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2324365e'/%3E%3Cpath d='M9 17l5 5 9-12' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="sitemap" type="application/xml" href="https://asimcreative.github.io/answer-engine-skills/sitemap.xml">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"Product Page Answer Readiness","name":"Product Page Answer Readiness","description":"Prepares e-commerce and SaaS product pages so answer engines can state the product's price, key specs, who it suits, availability, shipping and return terms correctly, using a plain-text summary, a specification table and Product JSON-LD with offers that match the page. Use when someone asks \"make product pages show in AI shopping answers\", \"Product schema\", \"AI says the wrong price\", \"optimize product page for AI\", or sells products that assistants recommend or compare.","url":"https://asimcreative.github.io/answer-engine-skills/skill/product-page-answer-readiness/","author":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"publisher":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"inLanguage":"en","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"keywords":"product page answer readiness, answer-engine-optimization, aeo, generative-engine-optimization, geo, seo","isPartOf":{"@type":"CreativeWork","name":"Answer Engine Skills","url":"https://asimcreative.github.io/answer-engine-skills/"},"mainEntityOfPage":"https://asimcreative.github.io/answer-engine-skills/skill/product-page-answer-readiness/"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Answer Engine Skills","item":"https://asimcreative.github.io/answer-engine-skills/"},{"@type":"ListItem","position":2,"name":"Product Page Answer Readiness","item":"https://asimcreative.github.io/answer-engine-skills/skill/product-page-answer-readiness/"}]}]</script>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Answer Engine Skills</a> / Product Page Answer Readiness</nav>
+<h1>Product Page Answer Readiness</h1>
+<p>Prepares e-commerce and SaaS product pages so answer engines can state the product's price, key specs, who it suits, availability, shipping and return terms correctly, using a plain-text summary, a specification table and Product JSON-LD with offers that match the page. Use when someone asks &quot;make product pages show in AI shopping answers&quot;, &quot;Product schema&quot;, &quot;AI says the wrong price&quot;, &quot;optimize product page for AI&quot;, or sells products that assistants recommend or compare.</p>
+<div class="actions"><a class="btn" href="https://github.com/asimcreative/answer-engine-skills/blob/main/skills/product-page-answer-readiness/SKILL.md">SKILL.md on GitHub</a><a class="btn ghost" href="../../">All 18 skills</a></div>
+</div></header>
+<main class="wrap">
+<div class="layout">
+<article class="skill">
+<p>When someone asks an assistant &quot;what is a good quiet dishwasher under a certain budget&quot;, the answer is built from product facts the engine could read: name, price, key specs, who it suits, ratings and stock. Product pages often hide those facts in images, tabs that load on click, or scripts. This skill puts the facts in readable text and in matching structured data, so the engine can state them correctly.</p>
+<h2 id="collect-the-facts">Collect the facts</h2>
+<p>Ask the user for the source of truth for each, usually the product database or feed:</p>
+<ul><li>Exact product name, brand, model number, and GTIN or other identifiers if the product has them.</li><li>Price, currency, and whether tax is included. Sale prices with end dates.</li><li>Availability and stock status, and how often it updates.</li><li>Key specifications buyers compare on. Ask the sales team which five specs decide most purchases.</li><li>Shipping cost and time by region, and return terms.</li><li>Who the product suits and who it does not suit.</li><li>Ratings and reviews, only if they come from real customers through a genuine process.</li></ul>
+<h2 id="page-content">Page content</h2>
+<p>Add, near the top and in the server-rendered HTML:</p>
+<ol><li><strong>One-paragraph summary</strong> that names the product and states what it is, who it is for, the main spec and the price. Example shape: &quot;The [model] is a 45 dB built-in dishwasher for kitchens with standard 60 cm units. It costs [price] including tax and ships in [n] days.&quot; Fill every bracket from the user's data.</li><li><strong>Specification table</strong> in HTML, not an image. Units in every cell.</li><li><strong>&quot;Good for / not ideal for&quot;</strong> lists. Honest limits help engines match the product to the right question.</li><li><strong>Shipping and returns</strong> in one or two sentences, linking to the full policy.</li><li><strong>Product FAQ</strong> for real pre-purchase questions, with <code>faq-block-writer</code>.</li></ol>
+<h2 id="product-markup">Product markup</h2>
+<pre><code class="language-json">{
+  &quot;@context&quot;: &quot;https://schema.org&quot;,
+  &quot;@type&quot;: &quot;Product&quot;,
+  &quot;name&quot;: &quot;Example Quiet Dishwasher DW45&quot;,
+  &quot;brand&quot;: { &quot;@type&quot;: &quot;Brand&quot;, &quot;name&quot;: &quot;Example&quot; },
+  &quot;sku&quot;: &quot;DW45-WHT&quot;,
+  &quot;gtin13&quot;: &quot;0000000000000&quot;,
+  &quot;description&quot;: &quot;Built-in dishwasher for standard 60 cm units, rated at 45 dB.&quot;,
+  &quot;image&quot;: &quot;https://www.example.com/img/dw45.jpg&quot;,
+  &quot;offers&quot;: {
+    &quot;@type&quot;: &quot;Offer&quot;,
+    &quot;url&quot;: &quot;https://www.example.com/dishwashers/dw45/&quot;,
+    &quot;price&quot;: 499.00,
+    &quot;priceCurrency&quot;: &quot;EUR&quot;,
+    &quot;availability&quot;: &quot;https://schema.org/InStock&quot;,
+    &quot;itemCondition&quot;: &quot;https://schema.org/NewCondition&quot;
+  }
+}</code></pre>
+<p>The product, identifiers and price are placeholders. Generate this block from the same data that fills the visible page, so they can never disagree. Search engines also support return policy and shipping details in markup; check their current documentation for the exact properties before adding them.</p>
+<h2 id="consistency-checks">Consistency checks</h2>
+<ul><li>The price in the markup, the visible price, the shopping feed and the checkout must agree. Mismatches are a common reason product data gets rejected or quoted wrongly.</li><li>Out-of-stock products show and mark up their real status. Do not leave <code>InStock</code> on a sold-out item.</li><li>Variants (sizes, colours) either each have their own URL and markup, or use the variant markup the search engines document. Ask which the platform supports.</li><li>Ratings markup only for reviews shown on the page and collected from real customers. Fake or bought reviews are illegal in many countries and break platform rules.</li><li>If the product is sold through marketplaces too, check that the name and key specs match there.</li></ul>
+<h2 id="traps">Traps</h2>
+<ul><li>Spec sheet as a PDF or image only. Engines may not read it. Put the key specs in HTML too.</li><li>Marketing names instead of measurable specs (&quot;whisper quiet&quot; instead of the decibel rating).</li><li>Hiding the price behind &quot;contact us&quot; when it is public elsewhere. If prices truly vary, say what they depend on and give a range if the user approves.</li><li>Template defaults that output a price of 0 or an empty currency on some products.</li></ul>
+<h2 id="rollout">Rollout</h2>
+<p>Show the user the summary, table and markup for one product first. After their OK, apply the pattern to the template, then check a sample of products across categories in the raw HTML and a structured data validator. Template changes affect the whole catalogue, so they need the user's approval and ideally a staging test.</p>
+</article>
+<aside>
+<div class="box"><h2>Install this skill</h2><pre><code>npx skills add asimcreative/answer-engine-skills --skill product-page-answer-readiness</code></pre><p>Or copy the <code>skills/product-page-answer-readiness</code> folder into your agent's skills folder.</p></div>
+<div class="box"><h2>On this page</h2><ul><li><a href="#collect-the-facts">Collect the facts</a></li><li><a href="#page-content">Page content</a></li><li><a href="#product-markup">Product markup</a></li><li><a href="#consistency-checks">Consistency checks</a></li><li><a href="#traps">Traps</a></li><li><a href="#rollout">Rollout</a></li></ul></div>
+<div class="box"><h2>More Answer Engine Skills</h2><ul><li><a href="../ai-bot-log-analysis/">AI Bot Log Analysis</a></li><li><a href="../ai-citation-tracking/">AI Citation Tracking</a></li><li><a href="../ai-crawler-robots-rules/">AI Crawler Robots Rules</a></li><li><a href="../ai-referral-analytics/">AI Referral Analytics</a></li><li><a href="../answer-engine-audit/">Answer Engine Audit</a></li><li><a href="../answer-first-rewrite/">Answer-First Rewrite</a></li><li><a href="../citable-statistics-page/">Citable Statistics Page</a></li><li><a href="../comparison-page-writer/">Comparison Page Writer</a></li><li><a href="../content-freshness-review/">Content Freshness Review</a></li><li><a href="../entity-identity-consistency/">Entity Identity Consistency</a></li><li><a href="../faq-block-writer/">FAQ Block Writer</a></li><li><a href="../json-ld-schema-builder/">JSON-LD Schema Builder</a></li><li><a href="../llms-txt-writer/">llms.txt Writer</a></li><li><a href="../question-demand-research/">Question Demand Research</a></li><li><a href="../raw-html-visibility-check/">Raw HTML Visibility Check</a></li><li><a href="../third-party-mention-audit/">Third-Party Mention Audit</a></li><li><a href="../wrong-ai-answer-correction/">Wrong AI Answer Correction</a></li></ul></div>
+</aside>
+</div>
+</main>
+<footer class="wrap">MIT license. Made by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a>. More: <a href="https://asimcreative.github.io/skills/">every agent skill in one list</a>, <a href="https://asimcreative.github.io/">all projects</a>.</footer>
+</body>
+</html>

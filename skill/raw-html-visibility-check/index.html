@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raw HTML Visibility Check: free agent skill | Answer Engine Skills</title>
+<meta name="description" content="Checks whether a page's main text, headings, FAQ answers and JSON-LD are present in the raw HTML a crawler receives, before any script runs, and suggests...">
+<meta name="author" content="Muhammad Asim Saleem">
+<link rel="canonical" href="https://asimcreative.github.io/answer-engine-skills/skill/raw-html-visibility-check/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Answer Engine Skills">
+<meta property="og:title" content="Raw HTML Visibility Check: free agent skill | Answer Engine Skills">
+<meta property="og:description" content="Checks whether a page's main text, headings, FAQ answers and JSON-LD are present in the raw HTML a crawler receives, before any script runs, and suggests rendering fixes for single-page apps and...">
+<meta property="og:url" content="https://asimcreative.github.io/answer-engine-skills/skill/raw-html-visibility-check/">
+<meta property="og:image" content="https://asimcreative.github.io/answer-engine-skills/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Answer Engine Skills: 18 free agent skills">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://asimcreative.github.io/answer-engine-skills/social.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2324365e'/%3E%3Cpath d='M9 17l5 5 9-12' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="sitemap" type="application/xml" href="https://asimcreative.github.io/answer-engine-skills/sitemap.xml">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"Raw HTML Visibility Check","name":"Raw HTML Visibility Check","description":"Checks whether a page's main text, headings, FAQ answers and JSON-LD are present in the raw HTML a crawler receives, before any script runs, and suggests rendering fixes for single-page apps and client-side frameworks. Use when someone asks \"can AI bots read my React site\", \"is my content visible without JavaScript\", \"why is my page empty to crawlers\", \"server-side rendering for SEO\", or sees AI answers ignore content that loads with scripts.","url":"https://asimcreative.github.io/answer-engine-skills/skill/raw-html-visibility-check/","author":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"publisher":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"inLanguage":"en","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"keywords":"raw html visibility check, answer-engine-optimization, aeo, generative-engine-optimization, geo, seo","isPartOf":{"@type":"CreativeWork","name":"Answer Engine Skills","url":"https://asimcreative.github.io/answer-engine-skills/"},"mainEntityOfPage":"https://asimcreative.github.io/answer-engine-skills/skill/raw-html-visibility-check/"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Answer Engine Skills","item":"https://asimcreative.github.io/answer-engine-skills/"},{"@type":"ListItem","position":2,"name":"Raw HTML Visibility Check","item":"https://asimcreative.github.io/answer-engine-skills/skill/raw-html-visibility-check/"}]}]</script>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Answer Engine Skills</a> / Raw HTML Visibility Check</nav>
+<h1>Raw HTML Visibility Check</h1>
+<p>Checks whether a page's main text, headings, FAQ answers and JSON-LD are present in the raw HTML a crawler receives, before any script runs, and suggests rendering fixes for single-page apps and client-side frameworks. Use when someone asks &quot;can AI bots read my React site&quot;, &quot;is my content visible without JavaScript&quot;, &quot;why is my page empty to crawlers&quot;, &quot;server-side rendering for SEO&quot;, or sees AI answers ignore content that loads with scripts.</p>
+<div class="actions"><a class="btn" href="https://github.com/asimcreative/answer-engine-skills/blob/main/skills/raw-html-visibility-check/SKILL.md">SKILL.md on GitHub</a><a class="btn ghost" href="../../">All 18 skills</a></div>
+</div></header>
+<main class="wrap">
+<div class="layout">
+<article class="skill">
+<p>A browser runs scripts and then shows the page. Many crawlers do not. Google's main crawler renders scripts, often with a delay, but crawlers that feed other answer engines have been reported to read only the HTML the server sends. The safe assumption is that any text missing from the raw HTML may be invisible to some engine. This skill tests that and points to the cheapest fix.</p>
+<h2 id="find-out-first">Find out first</h2>
+<ul><li>The framework and how pages are served: static files, server rendering, static generation at build time, or client-side rendering only.</li><li>Which parts load late: product details from an API, reviews from a widget, FAQ text inside tabs or accordions, prices from a script.</li><li>Whether the user can change the build, or only the content.</li></ul>
+<h2 id="fetch-what-a-crawler-gets">Fetch what a crawler gets</h2>
+<p>Fetch the page without a browser. Send a plain user agent and no cookies:</p>
+<pre><code class="language-bash">curl -sL -A &quot;Mozilla/5.0 (compatible; raw-check/1.0)&quot; &quot;https://www.example.com/page&quot; -o raw.html
+wc -c raw.html
+grep -c &quot;&lt;h2&quot; raw.html</code></pre>
+<p>Then check for the exact sentences that matter. Pick the first sentence of the main answer, one FAQ answer, the price, and the author name:</p>
+<pre><code class="language-bash">for phrase in &quot;The short answer is&quot; &quot;Free shipping over&quot; &quot;Written by&quot;; do
+  if grep -qF &quot;$phrase&quot; raw.html; then echo &quot;found: $phrase&quot;; else echo &quot;MISSING: $phrase&quot;; fi
+done</code></pre>
+<p>Also check:</p>
+<ul><li><code>&lt;title&gt;</code>, meta description and canonical link are in the raw HTML, not set by script.</li><li>JSON-LD <code>&lt;script type=&quot;application/ld+json&quot;&gt;</code> blocks are in the raw HTML. Markup injected later by a tag manager may never be seen by some crawlers.</li><li>Internal links are real <code>&lt;a href&gt;</code> elements. Links that only work through click handlers are not followed.</li><li>The response is the page, not a bot challenge, cookie wall or &quot;enable JavaScript&quot; message.</li><li>The status code is 200. Run <code>curl -s -o /dev/null -w &quot;%{http_code}\n&quot; URL</code> to see it.</li></ul>
+<p>A quick comparison: save the rendered HTML from the browser's developer tools and compare word counts. If the rendered page has far more words than <code>raw.html</code>, content depends on scripts.</p>
+<h2 id="fixes-cheapest-first">Fixes, cheapest first</h2>
+<ol><li><strong>Move the answer into the template.</strong> If only a widget or tab loads late, put the key text in the server-rendered markup and enhance it with scripts afterwards. Collapsed accordions are fine when the text is in the HTML.</li><li><strong>Static generation for content pages.</strong> Guides, docs and blog posts rarely need client rendering. Most frameworks can pre-render them at build time.</li><li><strong>Server rendering for dynamic pages.</strong> Product and listing pages can render on the server and hydrate in the browser.</li><li><strong>Pre-rendering service.</strong> A last resort that serves a snapshot to bots. It adds a moving part and can drift from what users see. Serving bots different content from users can break search engine rules, so the snapshot must match the user page.</li></ol>
+<p>Recommend one fix with the reason. Changes to the build or hosting need the user's OK and usually a developer.</p>
+<h2 id="traps">Traps</h2>
+<ul><li>Testing logged in or with cookies. Use a clean request.</li><li>Trusting a &quot;view source&quot; in the browser after a client-side route change. Load the URL fresh.</li><li>Lazy-loaded text that appears only on scroll. Crawlers do not scroll.</li><li>Geolocation or A/B testing that serves crawlers a different version. Check from more than one region if the site does this.</li><li>Images of text, such as a pricing table saved as a picture. Engines cannot quote it reliably. Use real HTML tables.</li></ul>
+<h2 id="report">Report</h2>
+<p>For each page: status code, raw HTML size, which key phrases were found or missing, whether JSON-LD is present raw, and the recommended fix. Retest after the fix ships.</p>
+</article>
+<aside>
+<div class="box"><h2>Install this skill</h2><pre><code>npx skills add asimcreative/answer-engine-skills --skill raw-html-visibility-check</code></pre><p>Or copy the <code>skills/raw-html-visibility-check</code> folder into your agent's skills folder.</p></div>
+<div class="box"><h2>On this page</h2><ul><li><a href="#find-out-first">Find out first</a></li><li><a href="#fetch-what-a-crawler-gets">Fetch what a crawler gets</a></li><li><a href="#fixes-cheapest-first">Fixes, cheapest first</a></li><li><a href="#traps">Traps</a></li><li><a href="#report">Report</a></li></ul></div>
+<div class="box"><h2>More Answer Engine Skills</h2><ul><li><a href="../ai-bot-log-analysis/">AI Bot Log Analysis</a></li><li><a href="../ai-citation-tracking/">AI Citation Tracking</a></li><li><a href="../ai-crawler-robots-rules/">AI Crawler Robots Rules</a></li><li><a href="../ai-referral-analytics/">AI Referral Analytics</a></li><li><a href="../answer-engine-audit/">Answer Engine Audit</a></li><li><a href="../answer-first-rewrite/">Answer-First Rewrite</a></li><li><a href="../citable-statistics-page/">Citable Statistics Page</a></li><li><a href="../comparison-page-writer/">Comparison Page Writer</a></li><li><a href="../content-freshness-review/">Content Freshness Review</a></li><li><a href="../entity-identity-consistency/">Entity Identity Consistency</a></li><li><a href="../faq-block-writer/">FAQ Block Writer</a></li><li><a href="../json-ld-schema-builder/">JSON-LD Schema Builder</a></li><li><a href="../llms-txt-writer/">llms.txt Writer</a></li><li><a href="../product-page-answer-readiness/">Product Page Answer Readiness</a></li><li><a href="../question-demand-research/">Question Demand Research</a></li><li><a href="../third-party-mention-audit/">Third-Party Mention Audit</a></li><li><a href="../wrong-ai-answer-correction/">Wrong AI Answer Correction</a></li></ul></div>
+</aside>
+</div>
+</main>
+<footer class="wrap">MIT license. Made by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a>. More: <a href="https://asimcreative.github.io/skills/">every agent skill in one list</a>, <a href="https://asimcreative.github.io/">all projects</a>.</footer>
+</body>
+</html>

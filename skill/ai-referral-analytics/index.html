@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Referral Analytics: free agent skill | Answer Engine Skills</title>
+<meta name="description" content="Sets up web analytics to separate visits that come from AI assistants and answer engines, using referrer and UTM rules in a custom channel, and explains what...">
+<meta name="author" content="Muhammad Asim Saleem">
+<link rel="canonical" href="https://asimcreative.github.io/answer-engine-skills/skill/ai-referral-analytics/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Answer Engine Skills">
+<meta property="og:title" content="AI Referral Analytics: free agent skill | Answer Engine Skills">
+<meta property="og:description" content="Sets up web analytics to separate visits that come from AI assistants and answer engines, using referrer and UTM rules in a custom channel, and explains what the numbers can and cannot show,...">
+<meta property="og:url" content="https://asimcreative.github.io/answer-engine-skills/skill/ai-referral-analytics/">
+<meta property="og:image" content="https://asimcreative.github.io/answer-engine-skills/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Answer Engine Skills: 18 free agent skills">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://asimcreative.github.io/answer-engine-skills/social.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2324365e'/%3E%3Cpath d='M9 17l5 5 9-12' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="sitemap" type="application/xml" href="https://asimcreative.github.io/answer-engine-skills/sitemap.xml">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"AI Referral Analytics","name":"AI Referral Analytics","description":"Sets up web analytics to separate visits that come from AI assistants and answer engines, using referrer and UTM rules in a custom channel, and explains what the numbers can and cannot show, including hidden referrers and AI answers inside search results. Use when someone asks \"track traffic from AI\", \"AI referral traffic in analytics\", \"custom channel for AI assistants\", \"how many visitors come from Perplexity\", or needs to report the value of answer engine work.","url":"https://asimcreative.github.io/answer-engine-skills/skill/ai-referral-analytics/","author":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"publisher":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"inLanguage":"en","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"keywords":"ai referral analytics, answer-engine-optimization, aeo, generative-engine-optimization, geo, seo","isPartOf":{"@type":"CreativeWork","name":"Answer Engine Skills","url":"https://asimcreative.github.io/answer-engine-skills/"},"mainEntityOfPage":"https://asimcreative.github.io/answer-engine-skills/skill/ai-referral-analytics/"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Answer Engine Skills","item":"https://asimcreative.github.io/answer-engine-skills/"},{"@type":"ListItem","position":2,"name":"AI Referral Analytics","item":"https://asimcreative.github.io/answer-engine-skills/skill/ai-referral-analytics/"}]}]</script>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Answer Engine Skills</a> / AI Referral Analytics</nav>
+<h1>AI Referral Analytics</h1>
+<p>Sets up web analytics to separate visits that come from AI assistants and answer engines, using referrer and UTM rules in a custom channel, and explains what the numbers can and cannot show, including hidden referrers and AI answers inside search results. Use when someone asks &quot;track traffic from AI&quot;, &quot;AI referral traffic in analytics&quot;, &quot;custom channel for AI assistants&quot;, &quot;how many visitors come from Perplexity&quot;, or needs to report the value of answer engine work.</p>
+<div class="actions"><a class="btn" href="https://github.com/asimcreative/answer-engine-skills/blob/main/skills/ai-referral-analytics/SKILL.md">SKILL.md on GitHub</a><a class="btn ghost" href="../../">All 18 skills</a></div>
+</div></header>
+<main class="wrap">
+<div class="layout">
+<article class="skill">
+<p>When a reader clicks a source link in an assistant's answer, the visit often arrives with a referrer from the assistant's domain, and some assistants also add a <code>utm_source</code> parameter that names them. Grouping these into one channel lets the owner see how much traffic answer engines send, which pages they send it to, and whether those visitors convert. This skill sets that up and keeps the report honest about its blind spots.</p>
+<p>Analytics changes affect reports other people rely on. The agent proposes the rules and gets the user's OK before editing analytics settings or tag configuration.</p>
+<h2 id="find-the-real-sources-first">Find the real sources first</h2>
+<p>Do not start from a list in a blog post. Start from the data:</p>
+<ol><li>Open the referral report for the last 90 days and list every referrer domain. Mark the ones that belong to assistants and answer engines, such as <code>perplexity.ai</code>.</li><li>Open the landing page report filtered by <code>utm_source</code> and list values that name an assistant.</li><li>Check each domain against the vendor's own site to confirm it is the assistant and not a lookalike.</li><li>Ask the user which assistants their audience uses, and look for those domains specifically.</li></ol>
+<p>Write the confirmed list down with the date. New assistants appear, and domains change, so review the list every quarter.</p>
+<h2 id="build-the-channel">Build the channel</h2>
+<p>Most analytics tools allow a custom channel or segment based on source rules. Put the AI rule above the default &quot;Referral&quot; rule, or the visits will be counted there first.</p>
+<p>A source rule is usually a regular expression. Build it from the confirmed list:</p>
+<pre><code class="language-text">Channel name: AI assistants
+Condition: session source matches regex
+  ^(.*\.)?(perplexity\.ai|assistant-one\.example|assistant-two\.example)$
+OR session source / utm_source matches regex
+  ^(perplexity|assistant-one|assistant-two)</code></pre>
+<p>The <code>example</code> domains are placeholders for the domains found in step 1.</p>
+<p>For sites that log visits on the server, the same rule can run there. A small function keeps the logic in one place:</p>
+<pre><code class="language-js">const AI_SOURCES = ['perplexity.ai'];
+
+export function isAiReferral(referrer, utmSource = '') {
+  let host = '';
+  try { host = new URL(referrer).hostname.toLowerCase(); } catch { host = ''; }
+  const byHost = AI_SOURCES.some((d) =&gt; host === d || host.endsWith(`.${d}`));
+  const byUtm = AI_SOURCES.some((d) =&gt; utmSource.toLowerCase().startsWith(d.split('.')[0]));
+  return byHost || byUtm;
+}</code></pre>
+<h2 id="what-the-report-will-miss">What the report will miss</h2>
+<p>Say these plainly to the user every time the numbers are shown:</p>
+<ul><li><strong>Hidden referrers.</strong> Some apps and browsers strip the referrer. Those visits appear as direct traffic. AI traffic is therefore undercounted.</li><li><strong>AI answers inside search results.</strong> Clicks from AI answer panels inside a search engine are usually reported as that engine's organic traffic, not as a separate source. Check the search engine's current console documentation for any separate reporting.</li><li><strong>Influence without clicks.</strong> Many people read the answer and never click. A brand mention can lead to a later direct or branded search visit. Track branded search volume alongside the channel.</li><li><strong>Small numbers.</strong> Early on, AI referrals may be a tiny share. Report counts, not just percentages.</li></ul>
+<h2 id="useful-reports">Useful reports</h2>
+<ul><li>AI assistant sessions per week, with counts.</li><li>Top landing pages from the AI channel. Compare with the pages cited in <code>ai-citation-tracking</code>.</li><li>Conversion rate and engagement for AI visitors versus organic search visitors.</li><li>New landing pages that appear in the AI channel. They show which content engines started citing.</li></ul>
+<h2 id="traps">Traps</h2>
+<ul><li>Putting the rule below the default referral rule, so it never matches.</li><li>A regex without anchors that matches unrelated domains containing the same letters.</li><li>Mixing bots and humans. Crawler hits belong in server log analysis (see <code>ai-bot-log-analysis</code>), not in visitor analytics.</li><li>Collecting more personal data than needed. Keep the channel at the source level, and follow the site's consent setup and privacy policy.</li></ul>
+<h2 id="hand-over">Hand over</h2>
+<p>Give the user the confirmed source list, the exact rule text, where to add it, a test plan (click a known source link and check it lands in the channel), and the list of blind spots to show beside the numbers.</p>
+</article>
+<aside>
+<div class="box"><h2>Install this skill</h2><pre><code>npx skills add asimcreative/answer-engine-skills --skill ai-referral-analytics</code></pre><p>Or copy the <code>skills/ai-referral-analytics</code> folder into your agent's skills folder.</p></div>
+<div class="box"><h2>On this page</h2><ul><li><a href="#find-the-real-sources-first">Find the real sources first</a></li><li><a href="#build-the-channel">Build the channel</a></li><li><a href="#what-the-report-will-miss">What the report will miss</a></li><li><a href="#useful-reports">Useful reports</a></li><li><a href="#traps">Traps</a></li><li><a href="#hand-over">Hand over</a></li></ul></div>
+<div class="box"><h2>More Answer Engine Skills</h2><ul><li><a href="../ai-bot-log-analysis/">AI Bot Log Analysis</a></li><li><a href="../ai-citation-tracking/">AI Citation Tracking</a></li><li><a href="../ai-crawler-robots-rules/">AI Crawler Robots Rules</a></li><li><a href="../answer-engine-audit/">Answer Engine Audit</a></li><li><a href="../answer-first-rewrite/">Answer-First Rewrite</a></li><li><a href="../citable-statistics-page/">Citable Statistics Page</a></li><li><a href="../comparison-page-writer/">Comparison Page Writer</a></li><li><a href="../content-freshness-review/">Content Freshness Review</a></li><li><a href="../entity-identity-consistency/">Entity Identity Consistency</a></li><li><a href="../faq-block-writer/">FAQ Block Writer</a></li><li><a href="../json-ld-schema-builder/">JSON-LD Schema Builder</a></li><li><a href="../llms-txt-writer/">llms.txt Writer</a></li><li><a href="../product-page-answer-readiness/">Product Page Answer Readiness</a></li><li><a href="../question-demand-research/">Question Demand Research</a></li><li><a href="../raw-html-visibility-check/">Raw HTML Visibility Check</a></li><li><a href="../third-party-mention-audit/">Third-Party Mention Audit</a></li><li><a href="../wrong-ai-answer-correction/">Wrong AI Answer Correction</a></li></ul></div>
+</aside>
+</div>
+</main>
+<footer class="wrap">MIT license. Made by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a>. More: <a href="https://asimcreative.github.io/skills/">every agent skill in one list</a>, <a href="https://asimcreative.github.io/">all projects</a>.</footer>
+</body>
+</html>

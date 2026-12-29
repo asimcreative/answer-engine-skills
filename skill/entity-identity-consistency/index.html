@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entity Identity Consistency: free agent skill | Answer Engine Skills</title>
+<meta name="description" content="Makes a business or person easy for answer engines to identify by aligning the name, description, founders, address, logo and profile links across the...">
+<meta name="author" content="Muhammad Asim Saleem">
+<link rel="canonical" href="https://asimcreative.github.io/answer-engine-skills/skill/entity-identity-consistency/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Answer Engine Skills">
+<meta property="og:title" content="Entity Identity Consistency: free agent skill | Answer Engine Skills">
+<meta property="og:description" content="Makes a business or person easy for answer engines to identify by aligning the name, description, founders, address, logo and profile links across the website, structured data, business listings,...">
+<meta property="og:url" content="https://asimcreative.github.io/answer-engine-skills/skill/entity-identity-consistency/">
+<meta property="og:image" content="https://asimcreative.github.io/answer-engine-skills/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Answer Engine Skills: 18 free agent skills">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://asimcreative.github.io/answer-engine-skills/social.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2324365e'/%3E%3Cpath d='M9 17l5 5 9-12' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="sitemap" type="application/xml" href="https://asimcreative.github.io/answer-engine-skills/sitemap.xml">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"Entity Identity Consistency","name":"Entity Identity Consistency","description":"Makes a business or person easy for answer engines to identify by aligning the name, description, founders, address, logo and profile links across the website, structured data, business listings, social profiles and public knowledge bases. Use when someone asks \"AI confuses us with another company\", \"our knowledge panel is wrong\", \"sameAs links\", \"brand entity SEO\", \"make AI know who we are\", or has inconsistent names and addresses across the web.","url":"https://asimcreative.github.io/answer-engine-skills/skill/entity-identity-consistency/","author":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"publisher":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"inLanguage":"en","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"keywords":"entity identity consistency, answer-engine-optimization, aeo, generative-engine-optimization, geo, seo","isPartOf":{"@type":"CreativeWork","name":"Answer Engine Skills","url":"https://asimcreative.github.io/answer-engine-skills/"},"mainEntityOfPage":"https://asimcreative.github.io/answer-engine-skills/skill/entity-identity-consistency/"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Answer Engine Skills","item":"https://asimcreative.github.io/answer-engine-skills/"},{"@type":"ListItem","position":2,"name":"Entity Identity Consistency","item":"https://asimcreative.github.io/answer-engine-skills/skill/entity-identity-consistency/"}]}]</script>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Answer Engine Skills</a> / Entity Identity Consistency</nav>
+<h1>Entity Identity Consistency</h1>
+<p>Makes a business or person easy for answer engines to identify by aligning the name, description, founders, address, logo and profile links across the website, structured data, business listings, social profiles and public knowledge bases. Use when someone asks &quot;AI confuses us with another company&quot;, &quot;our knowledge panel is wrong&quot;, &quot;sameAs links&quot;, &quot;brand entity SEO&quot;, &quot;make AI know who we are&quot;, or has inconsistent names and addresses across the web.</p>
+<div class="actions"><a class="btn" href="https://github.com/asimcreative/answer-engine-skills/blob/main/skills/entity-identity-consistency/SKILL.md">SKILL.md on GitHub</a><a class="btn ghost" href="../../">All 18 skills</a></div>
+</div></header>
+<main class="wrap">
+<div class="layout">
+<article class="skill">
+<p>Answer engines build a picture of a business or person from many sources. When the website says &quot;Acme Heating Ltd&quot;, a directory says &quot;Acme HVAC&quot;, the old address is still on a map listing and the social profile has a different founding year, the engine may merge the business with another one, or describe it wrongly. This skill finds every place the identity appears and brings them into line with one agreed fact sheet.</p>
+<h2 id="write-the-fact-sheet-first">Write the fact sheet first</h2>
+<p>Agree one version of each fact with the user before changing anything. The agent drafts, the user confirms.</p>
+<pre><code class="language-text">Legal name:
+Trading name (the one used publicly):
+Former names, with years:
+One-sentence description (what it is, for whom, where):
+Founded (year), founders:
+Head office address and phone, exactly as written everywhere:
+Service area or countries:
+Website (canonical URL, with or without www):
+Logo URL (square, at least a few hundred pixels):
+Official profiles: LinkedIn, social accounts, app store pages, code hosting, business listings
+Key people and their roles:</code></pre>
+<p>Names of things that look similar but are different (another company with a close name, a product with the same name) go in a &quot;not us&quot; note. These help explain confusion later.</p>
+<h2 id="find-every-place-the-identity-appears">Find every place the identity appears</h2>
+<ul><li><strong>Own site:</strong> footer, about page, contact page, legal notices, author pages, press page.</li><li><strong>Structured data:</strong> Organization or LocalBusiness and Person markup. See <code>json-ld-schema-builder</code>.</li><li><strong>Business listings:</strong> map listings, local directories, industry associations, chamber of commerce entries.</li><li><strong>Profiles:</strong> professional networks, social accounts, review sites, app stores.</li><li><strong>Public knowledge bases:</strong> Wikidata and, where the subject is notable, Wikipedia.</li><li><strong>Third-party descriptions:</strong> partner pages, marketplaces, press articles. See <code>third-party-mention-audit</code>.</li></ul>
+<p>Record each place, the current values and the differences from the fact sheet in a table.</p>
+<h2 id="fix-in-this-order">Fix in this order</h2>
+<ol><li><strong>The website.</strong> It is the source the owner controls fully. Make the about page state every fact on the sheet in plain sentences, not only in a logo or image.</li><li><strong>Organization markup</strong> with <code>name</code>, <code>alternateName</code> for former or short names, <code>url</code>, <code>logo</code>, <code>foundingDate</code>, <code>address</code>, and <code>sameAs</code> listing the official profiles. Only list profiles the business controls.</li><li><strong>Listings and profiles</strong> the business owns. Update names, addresses, descriptions and links to match the sheet exactly.</li><li><strong>Public knowledge bases.</strong> Wikidata allows editing by anyone, with sources. Wikipedia has conflict of interest rules that strongly discourage people from writing about their own company or themselves. Explain those rules to the user and suggest the talk page or an independent editor route rather than direct edits.</li><li><strong>Third parties.</strong> Ask politely for corrections, with the fact sheet attached.</li></ol>
+<h2 id="traps">Traps</h2>
+<ul><li>Changing the business name in one place only during a rebrand. Plan a rebrand as a checklist across every place in the table, and keep the old name in <code>alternateName</code> and on the about page (&quot;formerly known as&quot;).</li><li>Small address differences (&quot;Suite 4&quot; versus &quot;Unit 4&quot;). Pick one and use it everywhere.</li><li><code>sameAs</code> pointing to profiles the business does not own, such as a fan page or a news article. That confuses identity instead of confirming it.</li><li>Several sites claiming to be official. Old microsites should redirect or say clearly that they are archived.</li><li>Personal brands: keep private details (home address, family, personal phone) out of every public fact sheet.</li></ul>
+<h2 id="permissions">Permissions</h2>
+<p>Editing listings, profiles and public knowledge bases acts in the owner's name. The agent prepares the exact new text and the list of places to change, and gets the user's OK for each change. The agent does not log in to accounts or submit edits on its own unless the user explicitly asks it to and stays in control of the account.</p>
+<h2 id="check-the-result">Check the result</h2>
+<p>After changes settle, which can take weeks for listings, ask several answer engines &quot;What is [business]?&quot; and &quot;Who founded [business]?&quot; and record the answers in the <code>ai-citation-tracking</code> sheet. Compare with the fact sheet and repeat the fixes where a wrong fact still shows.</p>
+</article>
+<aside>
+<div class="box"><h2>Install this skill</h2><pre><code>npx skills add asimcreative/answer-engine-skills --skill entity-identity-consistency</code></pre><p>Or copy the <code>skills/entity-identity-consistency</code> folder into your agent's skills folder.</p></div>
+<div class="box"><h2>On this page</h2><ul><li><a href="#write-the-fact-sheet-first">Write the fact sheet first</a></li><li><a href="#find-every-place-the-identity-appears">Find every place the identity appears</a></li><li><a href="#fix-in-this-order">Fix in this order</a></li><li><a href="#traps">Traps</a></li><li><a href="#permissions">Permissions</a></li><li><a href="#check-the-result">Check the result</a></li></ul></div>
+<div class="box"><h2>More Answer Engine Skills</h2><ul><li><a href="../ai-bot-log-analysis/">AI Bot Log Analysis</a></li><li><a href="../ai-citation-tracking/">AI Citation Tracking</a></li><li><a href="../ai-crawler-robots-rules/">AI Crawler Robots Rules</a></li><li><a href="../ai-referral-analytics/">AI Referral Analytics</a></li><li><a href="../answer-engine-audit/">Answer Engine Audit</a></li><li><a href="../answer-first-rewrite/">Answer-First Rewrite</a></li><li><a href="../citable-statistics-page/">Citable Statistics Page</a></li><li><a href="../comparison-page-writer/">Comparison Page Writer</a></li><li><a href="../content-freshness-review/">Content Freshness Review</a></li><li><a href="../faq-block-writer/">FAQ Block Writer</a></li><li><a href="../json-ld-schema-builder/">JSON-LD Schema Builder</a></li><li><a href="../llms-txt-writer/">llms.txt Writer</a></li><li><a href="../product-page-answer-readiness/">Product Page Answer Readiness</a></li><li><a href="../question-demand-research/">Question Demand Research</a></li><li><a href="../raw-html-visibility-check/">Raw HTML Visibility Check</a></li><li><a href="../third-party-mention-audit/">Third-Party Mention Audit</a></li><li><a href="../wrong-ai-answer-correction/">Wrong AI Answer Correction</a></li></ul></div>
+</aside>
+</div>
+</main>
+<footer class="wrap">MIT license. Made by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a>. More: <a href="https://asimcreative.github.io/skills/">every agent skill in one list</a>, <a href="https://asimcreative.github.io/">all projects</a>.</footer>
+</body>
+</html>

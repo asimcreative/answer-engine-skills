@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JSON-LD Schema Builder: free agent skill | Answer Engine Skills</title>
+<meta name="description" content="Builds valid JSON-LD structured data for each page template (Article, BreadcrumbList, Organization, Person, Product, LocalBusiness, HowTo, FAQPage) as one...">
+<meta name="author" content="Muhammad Asim Saleem">
+<link rel="canonical" href="https://asimcreative.github.io/answer-engine-skills/skill/json-ld-schema-builder/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Answer Engine Skills">
+<meta property="og:title" content="JSON-LD Schema Builder: free agent skill | Answer Engine Skills">
+<meta property="og:description" content="Builds valid JSON-LD structured data for each page template (Article, BreadcrumbList, Organization, Person, Product, LocalBusiness, HowTo, FAQPage) as one connected graph with stable ids, matching...">
+<meta property="og:url" content="https://asimcreative.github.io/answer-engine-skills/skill/json-ld-schema-builder/">
+<meta property="og:image" content="https://asimcreative.github.io/answer-engine-skills/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Answer Engine Skills: 18 free agent skills">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://asimcreative.github.io/answer-engine-skills/social.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2324365e'/%3E%3Cpath d='M9 17l5 5 9-12' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="sitemap" type="application/xml" href="https://asimcreative.github.io/answer-engine-skills/sitemap.xml">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"JSON-LD Schema Builder","name":"JSON-LD Schema Builder","description":"Builds valid JSON-LD structured data for each page template (Article, BreadcrumbList, Organization, Person, Product, LocalBusiness, HowTo, FAQPage) as one connected graph with stable ids, matching what the page shows. Use when someone asks \"add schema markup\", \"write JSON-LD for my blog\", \"structured data for articles\", \"fix schema errors\", \"connect Organization and Article schema\", or wants machines to read who wrote a page, when, and about what.","url":"https://asimcreative.github.io/answer-engine-skills/skill/json-ld-schema-builder/","author":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"publisher":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"inLanguage":"en","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"keywords":"json ld schema builder, answer-engine-optimization, aeo, generative-engine-optimization, geo, seo","isPartOf":{"@type":"CreativeWork","name":"Answer Engine Skills","url":"https://asimcreative.github.io/answer-engine-skills/"},"mainEntityOfPage":"https://asimcreative.github.io/answer-engine-skills/skill/json-ld-schema-builder/"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Answer Engine Skills","item":"https://asimcreative.github.io/answer-engine-skills/"},{"@type":"ListItem","position":2,"name":"JSON-LD Schema Builder","item":"https://asimcreative.github.io/answer-engine-skills/skill/json-ld-schema-builder/"}]}]</script>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Answer Engine Skills</a> / JSON-LD Schema Builder</nav>
+<h1>JSON-LD Schema Builder</h1>
+<p>Builds valid JSON-LD structured data for each page template (Article, BreadcrumbList, Organization, Person, Product, LocalBusiness, HowTo, FAQPage) as one connected graph with stable ids, matching what the page shows. Use when someone asks &quot;add schema markup&quot;, &quot;write JSON-LD for my blog&quot;, &quot;structured data for articles&quot;, &quot;fix schema errors&quot;, &quot;connect Organization and Article schema&quot;, or wants machines to read who wrote a page, when, and about what.</p>
+<div class="actions"><a class="btn" href="https://github.com/asimcreative/answer-engine-skills/blob/main/skills/json-ld-schema-builder/SKILL.md">SKILL.md on GitHub</a><a class="btn ghost" href="../../">All 18 skills</a></div>
+</div></header>
+<main class="wrap">
+<div class="layout">
+<article class="skill">
+<p>Structured data tells a machine what a page is about in fixed terms: this is an article, written by this person, published by this organization, on this date, about this product. Search engines use it for rich results and to understand pages, and answer engines that read the HTML can use it too. It works only when it is accurate, valid and consistent across the site. This skill designs markup per template, not per page, so it stays correct as content grows.</p>
+<h2 id="inventory-first">Inventory first</h2>
+<ul><li>List the page templates: home, article, category, product, location, author, help article, landing page.</li><li>For each, note which facts are visible on the page: headline, author, dates, price, rating, address, steps.</li><li>Check existing markup. Themes, plugins and tag managers often add their own blocks, which leads to duplicates and contradictions. Fetch the raw HTML and count <code>application/ld+json</code> blocks.</li><li>Ask which system will output the markup (theme template, plugin, CMS field, build step) so the agent writes it in a form that system can fill.</li></ul>
+<h2 id="pick-types-that-fit">Pick types that fit</h2>
+<ul><li><strong>Organization</strong> (or a more specific type such as LocalBusiness) once, on the home or about page, with a stable <code>@id</code>.</li><li><strong>WebSite</strong> once, with the site name.</li><li><strong>Article</strong>, <strong>BlogPosting</strong> or <strong>NewsArticle</strong> for editorial pages, with <code>author</code>, <code>datePublished</code>, <code>dateModified</code>, <code>headline</code>, <code>image</code>.</li><li><strong>Person</strong> for authors, on author pages, with <code>sameAs</code> links to their real profiles.</li><li><strong>Product</strong> with <code>offers</code> for product pages. See <code>product-page-answer-readiness</code>.</li><li><strong>BreadcrumbList</strong> for the page's position in the site.</li><li><strong>FAQPage</strong> and <strong>HowTo</strong> only when the page truly is that content. Search engines have reduced the rich results for both, so do not add them for display alone.</li></ul>
+<p>Use a type only when the page is mainly about that thing. A blog post that mentions a product is not a Product page.</p>
+<h2 id="one-connected-graph">One connected graph</h2>
+<p>Give each entity an <code>@id</code> (a URL with a fragment) and refer to it instead of repeating it. This keeps the organization and author identical on every page.</p>
+<pre><code class="language-json">{
+  &quot;@context&quot;: &quot;https://schema.org&quot;,
+  &quot;@graph&quot;: [
+    {
+      &quot;@type&quot;: &quot;Organization&quot;,
+      &quot;@id&quot;: &quot;https://www.example.com/#org&quot;,
+      &quot;name&quot;: &quot;Example Heating Co&quot;,
+      &quot;url&quot;: &quot;https://www.example.com/&quot;,
+      &quot;logo&quot;: &quot;https://www.example.com/logo.png&quot;,
+      &quot;sameAs&quot;: [&quot;https://www.linkedin.com/company/example-heating&quot;]
+    },
+    {
+      &quot;@type&quot;: &quot;Person&quot;,
+      &quot;@id&quot;: &quot;https://www.example.com/team/sara-khan/#person&quot;,
+      &quot;name&quot;: &quot;Sara Khan&quot;,
+      &quot;jobTitle&quot;: &quot;Lead Installer&quot;,
+      &quot;url&quot;: &quot;https://www.example.com/team/sara-khan/&quot;,
+      &quot;worksFor&quot;: { &quot;@id&quot;: &quot;https://www.example.com/#org&quot; }
+    },
+    {
+      &quot;@type&quot;: &quot;BlogPosting&quot;,
+      &quot;@id&quot;: &quot;https://www.example.com/guides/heat-pump-lifespan/#article&quot;,
+      &quot;headline&quot;: &quot;How long does a heat pump last?&quot;,
+      &quot;datePublished&quot;: &quot;2025-03-04&quot;,
+      &quot;dateModified&quot;: &quot;2025-09-18&quot;,
+      &quot;author&quot;: { &quot;@id&quot;: &quot;https://www.example.com/team/sara-khan/#person&quot; },
+      &quot;publisher&quot;: { &quot;@id&quot;: &quot;https://www.example.com/#org&quot; },
+      &quot;mainEntityOfPage&quot;: &quot;https://www.example.com/guides/heat-pump-lifespan/&quot;,
+      &quot;image&quot;: &quot;https://www.example.com/img/heat-pump.jpg&quot;
+    },
+    {
+      &quot;@type&quot;: &quot;BreadcrumbList&quot;,
+      &quot;itemListElement&quot;: [
+        { &quot;@type&quot;: &quot;ListItem&quot;, &quot;position&quot;: 1, &quot;name&quot;: &quot;Guides&quot;, &quot;item&quot;: &quot;https://www.example.com/guides/&quot; },
+        { &quot;@type&quot;: &quot;ListItem&quot;, &quot;position&quot;: 2, &quot;name&quot;: &quot;Heat pump lifespan&quot; }
+      ]
+    }
+  ]
+}</code></pre>
+<p>All names, URLs and dates are placeholders for the shape only.</p>
+<h2 id="rules-that-keep-markup-honest">Rules that keep markup honest</h2>
+<ul><li>Mark up only what a visitor can see on the page. Hidden reviews, prices or questions break search engine guidelines and can lead to manual actions.</li><li><code>dateModified</code> changes only when the content meaningfully changes, not on every deploy.</li><li>Dates in ISO 8601 format. Prices as numbers with a separate currency code.</li><li>Absolute URLs everywhere.</li><li>One source for each entity. If a plugin already outputs Organization, either configure it or turn it off, do not add a second copy.</li></ul>
+<h2 id="validate">Validate</h2>
+<ol><li>Parse the JSON. A single trailing comma breaks the whole block.</li><li>Run the page through the schema.org validator for vocabulary errors and a search engine's rich results test for feature eligibility. They check different things.</li><li>Fetch the raw HTML and confirm the block is there without scripts running.</li><li>Spot-check three pages per template after deploy, because template variables can output empty strings.</li></ol>
+<h2 id="before-deploying">Before deploying</h2>
+<p>Show the user the markup for each template with the fields that will be filled dynamically marked. Template changes affect every page of that type, so get their OK and deploy to staging first if they have one.</p>
+</article>
+<aside>
+<div class="box"><h2>Install this skill</h2><pre><code>npx skills add asimcreative/answer-engine-skills --skill json-ld-schema-builder</code></pre><p>Or copy the <code>skills/json-ld-schema-builder</code> folder into your agent's skills folder.</p></div>
+<div class="box"><h2>On this page</h2><ul><li><a href="#inventory-first">Inventory first</a></li><li><a href="#pick-types-that-fit">Pick types that fit</a></li><li><a href="#one-connected-graph">One connected graph</a></li><li><a href="#rules-that-keep-markup-honest">Rules that keep markup honest</a></li><li><a href="#validate">Validate</a></li><li><a href="#before-deploying">Before deploying</a></li></ul></div>
+<div class="box"><h2>More Answer Engine Skills</h2><ul><li><a href="../ai-bot-log-analysis/">AI Bot Log Analysis</a></li><li><a href="../ai-citation-tracking/">AI Citation Tracking</a></li><li><a href="../ai-crawler-robots-rules/">AI Crawler Robots Rules</a></li><li><a href="../ai-referral-analytics/">AI Referral Analytics</a></li><li><a href="../answer-engine-audit/">Answer Engine Audit</a></li><li><a href="../answer-first-rewrite/">Answer-First Rewrite</a></li><li><a href="../citable-statistics-page/">Citable Statistics Page</a></li><li><a href="../comparison-page-writer/">Comparison Page Writer</a></li><li><a href="../content-freshness-review/">Content Freshness Review</a></li><li><a href="../entity-identity-consistency/">Entity Identity Consistency</a></li><li><a href="../faq-block-writer/">FAQ Block Writer</a></li><li><a href="../llms-txt-writer/">llms.txt Writer</a></li><li><a href="../product-page-answer-readiness/">Product Page Answer Readiness</a></li><li><a href="../question-demand-research/">Question Demand Research</a></li><li><a href="../raw-html-visibility-check/">Raw HTML Visibility Check</a></li><li><a href="../third-party-mention-audit/">Third-Party Mention Audit</a></li><li><a href="../wrong-ai-answer-correction/">Wrong AI Answer Correction</a></li></ul></div>
+</aside>
+</div>
+</main>
+<footer class="wrap">MIT license. Made by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a>. More: <a href="https://asimcreative.github.io/skills/">every agent skill in one list</a>, <a href="https://asimcreative.github.io/">all projects</a>.</footer>
+</body>
+</html>

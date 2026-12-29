@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAQ Block Writer: free agent skill | Answer Engine Skills</title>
+<meta name="description" content="Writes an FAQ section for a page from real customer questions, with short self-contained answers, sensible ordering, and FAQPage JSON-LD that matches the...">
+<meta name="author" content="Muhammad Asim Saleem">
+<link rel="canonical" href="https://asimcreative.github.io/answer-engine-skills/skill/faq-block-writer/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Answer Engine Skills">
+<meta property="og:title" content="FAQ Block Writer: free agent skill | Answer Engine Skills">
+<meta property="og:description" content="Writes an FAQ section for a page from real customer questions, with short self-contained answers, sensible ordering, and FAQPage JSON-LD that matches the visible text word for word. Use when someone...">
+<meta property="og:url" content="https://asimcreative.github.io/answer-engine-skills/skill/faq-block-writer/">
+<meta property="og:image" content="https://asimcreative.github.io/answer-engine-skills/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Answer Engine Skills: 18 free agent skills">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://asimcreative.github.io/answer-engine-skills/social.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2324365e'/%3E%3Cpath d='M9 17l5 5 9-12' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="sitemap" type="application/xml" href="https://asimcreative.github.io/answer-engine-skills/sitemap.xml">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"FAQ Block Writer","name":"FAQ Block Writer","description":"Writes an FAQ section for a page from real customer questions, with short self-contained answers, sensible ordering, and FAQPage JSON-LD that matches the visible text word for word. Use when someone asks \"add an FAQ to this page\", \"write FAQ schema\", \"FAQPage markup\", \"questions and answers section\", \"People Also Ask content\", or wants a page to answer the follow-up questions answer engines pick up.","url":"https://asimcreative.github.io/answer-engine-skills/skill/faq-block-writer/","author":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"publisher":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"inLanguage":"en","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"keywords":"faq block writer, answer-engine-optimization, aeo, generative-engine-optimization, geo, seo","isPartOf":{"@type":"CreativeWork","name":"Answer Engine Skills","url":"https://asimcreative.github.io/answer-engine-skills/"},"mainEntityOfPage":"https://asimcreative.github.io/answer-engine-skills/skill/faq-block-writer/"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Answer Engine Skills","item":"https://asimcreative.github.io/answer-engine-skills/"},{"@type":"ListItem","position":2,"name":"FAQ Block Writer","item":"https://asimcreative.github.io/answer-engine-skills/skill/faq-block-writer/"}]}]</script>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Answer Engine Skills</a> / FAQ Block Writer</nav>
+<h1>FAQ Block Writer</h1>
+<p>Writes an FAQ section for a page from real customer questions, with short self-contained answers, sensible ordering, and FAQPage JSON-LD that matches the visible text word for word. Use when someone asks &quot;add an FAQ to this page&quot;, &quot;write FAQ schema&quot;, &quot;FAQPage markup&quot;, &quot;questions and answers section&quot;, &quot;People Also Ask content&quot;, or wants a page to answer the follow-up questions answer engines pick up.</p>
+<div class="actions"><a class="btn" href="https://github.com/asimcreative/answer-engine-skills/blob/main/skills/faq-block-writer/SKILL.md">SKILL.md on GitHub</a><a class="btn ghost" href="../../">All 18 skills</a></div>
+</div></header>
+<main class="wrap">
+<div class="layout">
+<article class="skill">
+<p>A good FAQ block answers the follow-up questions a reader has after the main content: costs, limits, exceptions, what happens if. Each answer is short and stands alone, which makes it easy for an answer engine to lift. A bad FAQ block repeats the page, invents questions nobody asks, or hides sales copy behind question marks. This skill writes the good kind and marks it up honestly.</p>
+<h2 id="gather-first">Gather first</h2>
+<ul><li>The page URL and its main topic.</li><li>Real questions for this topic from <code>question-demand-research</code>, support tickets or sales notes. If there are none, ask the user for the five questions customers ask most.</li><li>The approved answers. The agent may draft wording, but every fact comes from the user or their documentation.</li><li>Whether the same question is already answered elsewhere on the site. An FAQ should link to the full page instead of copying it.</li></ul>
+<h2 id="choosing-questions">Choosing questions</h2>
+<ul><li>Four to ten questions per block. More than that usually means the page needs splitting.</li><li>Only questions this page is the right home for.</li><li>No questions the page body already answers in the same words.</li><li>Order by what the reader needs first: eligibility and cost before edge cases.</li><li>Write questions in the customer's words, as full questions ending with a question mark.</li></ul>
+<h2 id="writing-answers">Writing answers</h2>
+<ul><li>First sentence answers the question directly, naming the subject.</li><li>One to three sentences for most answers. Link to a full page when more is needed.</li><li>Include the condition that most changes the answer (&quot;for orders over 50 in the home country&quot;).</li><li>No &quot;Great question!&quot;, no sales pitch, no &quot;contact us&quot; as the whole answer.</li><li>If the answer differs by region or plan, say so and say where to check.</li></ul>
+<h2 id="markup">Markup</h2>
+<p>FAQPage structured data must describe questions and answers that are visible on the page. Copy the exact visible text into the markup. Do not add questions to the markup that are not on the page.</p>
+<pre><code class="language-json">{
+  &quot;@context&quot;: &quot;https://schema.org&quot;,
+  &quot;@type&quot;: &quot;FAQPage&quot;,
+  &quot;mainEntity&quot;: [
+    {
+      &quot;@type&quot;: &quot;Question&quot;,
+      &quot;name&quot;: &quot;Can I return an item I have already opened?&quot;,
+      &quot;acceptedAnswer&quot;: {
+        &quot;@type&quot;: &quot;Answer&quot;,
+        &quot;text&quot;: &quot;Yes. Opened items can be returned within 30 days if they are undamaged and include all parts. Items marked final sale cannot be returned.&quot;
+      }
+    },
+    {
+      &quot;@type&quot;: &quot;Question&quot;,
+      &quot;name&quot;: &quot;Who pays for return shipping?&quot;,
+      &quot;acceptedAnswer&quot;: {
+        &quot;@type&quot;: &quot;Answer&quot;,
+        &quot;text&quot;: &quot;We pay return shipping when the item is faulty or we sent the wrong item. For other returns the customer pays, and the cost is shown before you print the label.&quot;
+      }
+    }
+  ]
+}</code></pre>
+<p>The policy text is a hypothetical example. Put the block in a <code>&lt;script type=&quot;application/ld+json&quot;&gt;</code> tag in the server-rendered HTML.</p>
+<p>Set expectations with the user: Google limited FAQ rich results in search to a small set of authoritative sites in 2023, so most sites will not see the expandable FAQ display. The markup can still help machines read the page, but the visible, well-written answers matter more. Check the current search engine documentation before promising any display.</p>
+<h2 id="visible-html">Visible HTML</h2>
+<p>Use real headings or a description list so the text is in the HTML. A collapsible accordion is fine if the answer text is in the page source, not fetched on click.</p>
+<pre><code class="language-html">&lt;section id=&quot;faq&quot;&gt;
+  &lt;h2&gt;Questions about returns&lt;/h2&gt;
+  &lt;h3&gt;Can I return an item I have already opened?&lt;/h3&gt;
+  &lt;p&gt;Yes. Opened items can be returned within 30 days if they are undamaged and include all parts. Items marked final sale cannot be returned.&lt;/p&gt;
+&lt;/section&gt;</code></pre>
+<h2 id="checks-before-publishing">Checks before publishing</h2>
+<ul><li>Every question in the JSON-LD appears on the page with the same answer text.</li><li>The JSON parses and passes a structured data validator.</li><li>Only one FAQPage block per page.</li><li>The same FAQ is not pasted onto dozens of pages. Shared questions belong on one help page.</li><li>Facts match the live policy, price list or documentation today.</li></ul>
+<p>Show the user the questions, answers and markup together. Publish only after they approve.</p>
+</article>
+<aside>
+<div class="box"><h2>Install this skill</h2><pre><code>npx skills add asimcreative/answer-engine-skills --skill faq-block-writer</code></pre><p>Or copy the <code>skills/faq-block-writer</code> folder into your agent's skills folder.</p></div>
+<div class="box"><h2>On this page</h2><ul><li><a href="#gather-first">Gather first</a></li><li><a href="#choosing-questions">Choosing questions</a></li><li><a href="#writing-answers">Writing answers</a></li><li><a href="#markup">Markup</a></li><li><a href="#visible-html">Visible HTML</a></li><li><a href="#checks-before-publishing">Checks before publishing</a></li></ul></div>
+<div class="box"><h2>More Answer Engine Skills</h2><ul><li><a href="../ai-bot-log-analysis/">AI Bot Log Analysis</a></li><li><a href="../ai-citation-tracking/">AI Citation Tracking</a></li><li><a href="../ai-crawler-robots-rules/">AI Crawler Robots Rules</a></li><li><a href="../ai-referral-analytics/">AI Referral Analytics</a></li><li><a href="../answer-engine-audit/">Answer Engine Audit</a></li><li><a href="../answer-first-rewrite/">Answer-First Rewrite</a></li><li><a href="../citable-statistics-page/">Citable Statistics Page</a></li><li><a href="../comparison-page-writer/">Comparison Page Writer</a></li><li><a href="../content-freshness-review/">Content Freshness Review</a></li><li><a href="../entity-identity-consistency/">Entity Identity Consistency</a></li><li><a href="../json-ld-schema-builder/">JSON-LD Schema Builder</a></li><li><a href="../llms-txt-writer/">llms.txt Writer</a></li><li><a href="../product-page-answer-readiness/">Product Page Answer Readiness</a></li><li><a href="../question-demand-research/">Question Demand Research</a></li><li><a href="../raw-html-visibility-check/">Raw HTML Visibility Check</a></li><li><a href="../third-party-mention-audit/">Third-Party Mention Audit</a></li><li><a href="../wrong-ai-answer-correction/">Wrong AI Answer Correction</a></li></ul></div>
+</aside>
+</div>
+</main>
+<footer class="wrap">MIT license. Made by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a>. More: <a href="https://asimcreative.github.io/skills/">every agent skill in one list</a>, <a href="https://asimcreative.github.io/">all projects</a>.</footer>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Bot Log Analysis: free agent skill | Answer Engine Skills</title>
+<meta name="description" content="Reads web server or CDN access logs to see which AI and search crawlers visit, which pages they fetch, what status codes they get, and whether the visitors...">
+<meta name="author" content="Muhammad Asim Saleem">
+<link rel="canonical" href="https://asimcreative.github.io/answer-engine-skills/skill/ai-bot-log-analysis/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Answer Engine Skills">
+<meta property="og:title" content="AI Bot Log Analysis: free agent skill | Answer Engine Skills">
+<meta property="og:description" content="Reads web server or CDN access logs to see which AI and search crawlers visit, which pages they fetch, what status codes they get, and whether the visitors are real bots or fakes using their names....">
+<meta property="og:url" content="https://asimcreative.github.io/answer-engine-skills/skill/ai-bot-log-analysis/">
+<meta property="og:image" content="https://asimcreative.github.io/answer-engine-skills/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Answer Engine Skills: 18 free agent skills">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://asimcreative.github.io/answer-engine-skills/social.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2324365e'/%3E%3Cpath d='M9 17l5 5 9-12' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="sitemap" type="application/xml" href="https://asimcreative.github.io/answer-engine-skills/sitemap.xml">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"AI Bot Log Analysis","name":"AI Bot Log Analysis","description":"Reads web server or CDN access logs to see which AI and search crawlers visit, which pages they fetch, what status codes they get, and whether the visitors are real bots or fakes using their names. Use when someone asks \"is GPTBot crawling my site\", \"which AI bots hit my server\", \"are AI crawlers getting 403s\", \"verify a bot IP\", or wants evidence before changing robots.txt or firewall rules.","url":"https://asimcreative.github.io/answer-engine-skills/skill/ai-bot-log-analysis/","author":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"publisher":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"inLanguage":"en","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"keywords":"ai bot log analysis, answer-engine-optimization, aeo, generative-engine-optimization, geo, seo","isPartOf":{"@type":"CreativeWork","name":"Answer Engine Skills","url":"https://asimcreative.github.io/answer-engine-skills/"},"mainEntityOfPage":"https://asimcreative.github.io/answer-engine-skills/skill/ai-bot-log-analysis/"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Answer Engine Skills","item":"https://asimcreative.github.io/answer-engine-skills/"},{"@type":"ListItem","position":2,"name":"AI Bot Log Analysis","item":"https://asimcreative.github.io/answer-engine-skills/skill/ai-bot-log-analysis/"}]}]</script>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Answer Engine Skills</a> / AI Bot Log Analysis</nav>
+<h1>AI Bot Log Analysis</h1>
+<p>Reads web server or CDN access logs to see which AI and search crawlers visit, which pages they fetch, what status codes they get, and whether the visitors are real bots or fakes using their names. Use when someone asks &quot;is GPTBot crawling my site&quot;, &quot;which AI bots hit my server&quot;, &quot;are AI crawlers getting 403s&quot;, &quot;verify a bot IP&quot;, or wants evidence before changing robots.txt or firewall rules.</p>
+<div class="actions"><a class="btn" href="https://github.com/asimcreative/answer-engine-skills/blob/main/skills/ai-bot-log-analysis/SKILL.md">SKILL.md on GitHub</a><a class="btn ghost" href="../../">All 18 skills</a></div>
+</div></header>
+<main class="wrap">
+<div class="layout">
+<article class="skill">
+<p>Robots.txt says what you asked bots to do. Access logs show what they did. This skill pulls crawler activity out of logs, checks that each visitor is who it claims to be, and turns the result into a short table the owner can act on.</p>
+<p>Logs contain IP addresses and sometimes user data. Ask the owner before copying logs anywhere, keep the work on their machine or server, and do not paste raw log lines with visitor IPs into reports.</p>
+<h2 id="what-to-ask-for">What to ask for</h2>
+<ul><li>Where the logs live: web server access logs, a CDN log export, or a hosting panel download.</li><li>The log format. Combined log format is common, but CDNs often export JSON or CSV with different field names.</li><li>A time window. Two to four weeks is enough to see crawl patterns without huge files.</li><li>The list of tokens to look for. Build it from current vendor crawler documentation, not from an old blog list.</li></ul>
+<h2 id="extract-crawler-lines">Extract crawler lines</h2>
+<p>For a combined-format log, this counts requests and status codes per bot token:</p>
+<pre><code class="language-bash">LOG=access.log
+for bot in GPTBot OAI-SearchBot PerplexityBot Googlebot bingbot CCBot Applebot; do
+  echo &quot;== $bot&quot;
+  grep -F &quot;$bot&quot; &quot;$LOG&quot; | awk '{print $9}' | sort | uniq -c | sort -rn
+done</code></pre>
+<p>Then list the most-fetched paths for one bot, to see whether it reaches the pages that matter:</p>
+<pre><code class="language-bash">grep -F &quot;PerplexityBot&quot; access.log | awk '{print $7}' | sort | uniq -c | sort -rn | head -30</code></pre>
+<p>Field positions differ between formats. Check one line by eye and adjust the column numbers before trusting the counts.</p>
+<h2 id="check-the-visitor-is-real">Check the visitor is real</h2>
+<p>Anyone can put a bot name in a user-agent header. Scrapers often pretend to be well-known crawlers. Verify before drawing conclusions or writing allow rules.</p>
+<ol><li><strong>Reverse DNS, then forward DNS.</strong> For bots whose vendor documents this method (Google and Bing do), look up the hostname of the IP, check it ends in the vendor's documented domain, then look up that hostname and confirm it returns the same IP.</li><li><strong>Published IP ranges.</strong> Several AI vendors publish their crawler IP ranges as a JSON file. Check the IP against the current file.</li><li><strong>Neither available.</strong> Treat the traffic as unverified. Report it as &quot;claims to be X&quot;.</li></ol>
+<pre><code class="language-bash">host 66.249.66.1
+host crawl-66-249-66-1.googlebot.com</code></pre>
+<p>The IP above is an example. Use real IPs from the log.</p>
+<h2 id="read-the-results">Read the results</h2>
+<p>Build one row per verified bot:</p>
+<pre><code class="language-text">Bot | Requests | 200 | 3xx | 403 | 404 | 429 | 5xx | Key pages fetched | Last seen
+PerplexityBot | 412 | 380 | 10 | 0 | 22 | 0 | 0 | 7 of 10 | 2 days ago
+GPTBot | 0 | - | - | - | - | - | - | 0 of 10 | never</code></pre>
+<p>What the patterns usually mean:</p>
+<ul><li><strong>Many 403 or 429.</strong> A firewall, CDN bot rule or rate limit is blocking a bot that robots.txt allows. Find the rule before anything else.</li><li><strong>Zero requests from a bot that robots.txt allows.</strong> It may not have found the site yet, or the CDN blocks it before it reaches the server log. Check CDN logs too.</li><li><strong>Bot fetches robots.txt only.</strong> It read a rule that blocks it. Recheck the groups in robots.txt.</li><li><strong>Many 404s.</strong> The bot follows old links. Add redirects for pages that moved.</li><li><strong>Key pages never fetched.</strong> They may be missing from the sitemap or have no internal links.</li><li><strong>Heavy load from one bot.</strong> Rate limiting is reasonable. Ask the owner whether to slow it or block it, and explain that blocking a search crawler removes the site from that engine's answers.</li></ul>
+<h2 id="hand-over">Hand over</h2>
+<p>Give the owner the table, the three most important findings, and the exact rule or setting behind each block. Propose changes, such as a firewall exception for a verified IP range, but do not apply them without the owner's OK. Suggest repeating the check two weeks after any change.</p>
+</article>
+<aside>
+<div class="box"><h2>Install this skill</h2><pre><code>npx skills add asimcreative/answer-engine-skills --skill ai-bot-log-analysis</code></pre><p>Or copy the <code>skills/ai-bot-log-analysis</code> folder into your agent's skills folder.</p></div>
+<div class="box"><h2>On this page</h2><ul><li><a href="#what-to-ask-for">What to ask for</a></li><li><a href="#extract-crawler-lines">Extract crawler lines</a></li><li><a href="#check-the-visitor-is-real">Check the visitor is real</a></li><li><a href="#read-the-results">Read the results</a></li><li><a href="#hand-over">Hand over</a></li></ul></div>
+<div class="box"><h2>More Answer Engine Skills</h2><ul><li><a href="../ai-citation-tracking/">AI Citation Tracking</a></li><li><a href="../ai-crawler-robots-rules/">AI Crawler Robots Rules</a></li><li><a href="../ai-referral-analytics/">AI Referral Analytics</a></li><li><a href="../answer-engine-audit/">Answer Engine Audit</a></li><li><a href="../answer-first-rewrite/">Answer-First Rewrite</a></li><li><a href="../citable-statistics-page/">Citable Statistics Page</a></li><li><a href="../comparison-page-writer/">Comparison Page Writer</a></li><li><a href="../content-freshness-review/">Content Freshness Review</a></li><li><a href="../entity-identity-consistency/">Entity Identity Consistency</a></li><li><a href="../faq-block-writer/">FAQ Block Writer</a></li><li><a href="../json-ld-schema-builder/">JSON-LD Schema Builder</a></li><li><a href="../llms-txt-writer/">llms.txt Writer</a></li><li><a href="../product-page-answer-readiness/">Product Page Answer Readiness</a></li><li><a href="../question-demand-research/">Question Demand Research</a></li><li><a href="../raw-html-visibility-check/">Raw HTML Visibility Check</a></li><li><a href="../third-party-mention-audit/">Third-Party Mention Audit</a></li><li><a href="../wrong-ai-answer-correction/">Wrong AI Answer Correction</a></li></ul></div>
+</aside>
+</div>
+</main>
+<footer class="wrap">MIT license. Made by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a>. More: <a href="https://asimcreative.github.io/skills/">every agent skill in one list</a>, <a href="https://asimcreative.github.io/">all projects</a>.</footer>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Answer Engine Audit: free agent skill | Answer Engine Skills</title>
+<meta name="description" content="Audits a website for how likely AI answer engines are to read, understand and cite it, covering crawler access, raw HTML, answer-first writing, structured...">
+<meta name="author" content="Muhammad Asim Saleem">
+<link rel="canonical" href="https://asimcreative.github.io/answer-engine-skills/skill/answer-engine-audit/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Answer Engine Skills">
+<meta property="og:title" content="Answer Engine Audit: free agent skill | Answer Engine Skills">
+<meta property="og:description" content="Audits a website for how likely AI answer engines are to read, understand and cite it, covering crawler access, raw HTML, answer-first writing, structured data, entity facts and freshness, then ranks...">
+<meta property="og:url" content="https://asimcreative.github.io/answer-engine-skills/skill/answer-engine-audit/">
+<meta property="og:image" content="https://asimcreative.github.io/answer-engine-skills/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Answer Engine Skills: 18 free agent skills">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://asimcreative.github.io/answer-engine-skills/social.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2324365e'/%3E%3Cpath d='M9 17l5 5 9-12' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="sitemap" type="application/xml" href="https://asimcreative.github.io/answer-engine-skills/sitemap.xml">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"Answer Engine Audit","name":"Answer Engine Audit","description":"Audits a website for how likely AI answer engines are to read, understand and cite it, covering crawler access, raw HTML, answer-first writing, structured data, entity facts and freshness, then ranks the fixes by effort and impact. Use when someone asks \"why does AI never cite my site\", \"audit my site for AI search\", \"AEO audit\", \"GEO audit\", \"are we ready for AI Overviews\", or wants a prioritized plan before rewriting pages.","url":"https://asimcreative.github.io/answer-engine-skills/skill/answer-engine-audit/","author":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"publisher":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"inLanguage":"en","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"keywords":"answer engine audit, answer-engine-optimization, aeo, generative-engine-optimization, geo, seo","isPartOf":{"@type":"CreativeWork","name":"Answer Engine Skills","url":"https://asimcreative.github.io/answer-engine-skills/"},"mainEntityOfPage":"https://asimcreative.github.io/answer-engine-skills/skill/answer-engine-audit/"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Answer Engine Skills","item":"https://asimcreative.github.io/answer-engine-skills/"},{"@type":"ListItem","position":2,"name":"Answer Engine Audit","item":"https://asimcreative.github.io/answer-engine-skills/skill/answer-engine-audit/"}]}]</script>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Answer Engine Skills</a> / Answer Engine Audit</nav>
+<h1>Answer Engine Audit</h1>
+<p>Audits a website for how likely AI answer engines are to read, understand and cite it, covering crawler access, raw HTML, answer-first writing, structured data, entity facts and freshness, then ranks the fixes by effort and impact. Use when someone asks &quot;why does AI never cite my site&quot;, &quot;audit my site for AI search&quot;, &quot;AEO audit&quot;, &quot;GEO audit&quot;, &quot;are we ready for AI Overviews&quot;, or wants a prioritized plan before rewriting pages.</p>
+<div class="actions"><a class="btn" href="https://github.com/asimcreative/answer-engine-skills/blob/main/skills/answer-engine-audit/SKILL.md">SKILL.md on GitHub</a><a class="btn ghost" href="../../">All 18 skills</a></div>
+</div></header>
+<main class="wrap">
+<div class="layout">
+<article class="skill">
+<p>An answer engine fetches pages, pulls out passages that answer a question, and shows a short answer with a few source links. A page gets cited when the engine can reach it, can read its text, finds a passage that answers the question cleanly, and trusts the source enough to name it. This skill checks each of those links in the chain in order, because a fix further down the chain is wasted while an earlier link is broken.</p>
+<p>The audit is read-only. The agent reports findings and proposes changes. It does not edit robots.txt, templates or content without the user's OK.</p>
+<h2 id="questions-to-ask-before-starting">Questions to ask before starting</h2>
+<ul><li>Which site, and which 5 to 20 pages matter most (money pages, guides, product pages)?</li><li>Which questions should the site be the cited source for? Ask for real customer wording, not keywords.</li><li>Which answer engines matter to this audience? Search-engine answer panels, standalone assistants and in-app assistants behave differently.</li><li>What access does the agent have: the public site only, the code, server logs, search console data, analytics?</li><li>Has anyone deliberately blocked AI crawlers? Some owners block training on purpose. Respect that choice and audit around it.</li></ul>
+<h2 id="order-of-checks">Order of checks</h2>
+<p>Work top to bottom. Stop and report early if a blocking problem shows up in steps 1 to 3.</p>
+<ol><li><strong>Reachable.</strong> Read <code>/robots.txt</code>. List every rule that applies to search crawlers and to AI crawlers. Check that key pages return status 200 without a login, a cookie wall, or a bot challenge page. See the <code>ai-crawler-robots-rules</code> skill for the rule details.</li><li><strong>Readable in raw HTML.</strong> Fetch each key page without running scripts and confirm the main answer text is in the response. Pages that render content only in the browser are often invisible to crawlers that do not execute scripts. See <code>raw-html-visibility-check</code>.</li><li><strong>Indexed.</strong> For search-engine answer features, a page usually has to be in that engine's normal index first. Check search console coverage for the key pages if the user can share it.</li><li><strong>Answerable.</strong> For each target question, find the passage on the page that answers it. Score it: is there a direct answer in the first two sentences under a clear heading, or is the answer spread over several paragraphs?</li><li><strong>Structured.</strong> Check JSON-LD on each template type. Is it valid, does it describe what is visible on the page, and does it name the organization and author consistently?</li><li><strong>Trusted.</strong> Is there a clear author or organization, an about page, contact details, sources for claims, and a visible date for time-sensitive content?</li><li><strong>Current.</strong> Are prices, versions, laws, statistics and screenshots up to date? Stale facts get a page passed over or, worse, quoted wrongly.</li><li><strong>Mentioned elsewhere.</strong> Engines often cite third-party pages about a brand. Note whether review sites, directories and forums describe the business correctly.</li></ol>
+<h2 id="scoring-sheet">Scoring sheet</h2>
+<p>Use one row per key page. Keep the notes short and concrete.</p>
+<pre><code class="language-text">URL | Target question | Reachable | In raw HTML | Direct answer (0-2) | Schema valid | Author/date shown | Stale facts | Notes
+/pricing | how much does X cost | yes | yes | 1 | no (Product missing offers) | n/a | 2025 prices | answer buried in table footnote</code></pre>
+<p>Direct answer score: 0 means no passage answers the question, 1 means the answer exists but is buried or hedged, 2 means a heading matches the question and the first sentence answers it.</p>
+<h2 id="traps">Traps</h2>
+<ul><li><strong>Chasing markup first.</strong> Structured data helps an engine understand a page. It does not replace a readable answer. Fix steps 1 to 4 before polishing schema.</li><li><strong>Testing by asking an assistant once.</strong> Answers vary by wording, location, account and day. A single test proves little. Use the <code>ai-citation-tracking</code> skill for a repeatable sample.</li><li><strong>Promising results.</strong> No one controls which sources an engine cites. Present fixes as improving the odds, never as a guarantee.</li><li><strong>Blocking by accident.</strong> A security plugin, CDN bot setting or firewall rule often blocks crawlers that robots.txt allows. Check response codes, not just the robots file.</li><li><strong>Duplicate answers.</strong> Several near-identical pages answering the same question split the signal. Note candidates for merging, but let the user decide.</li><li><strong>Treating every page the same.</strong> A pricing page, a how-to guide and a glossary entry need different fixes. Group findings by template.</li></ul>
+<h2 id="report-format">Report format</h2>
+<p>Lead with the top three fixes, each with the reason, the pages affected and a rough effort (hours, days, a sprint). Then the full scoring sheet. Then a list of things that need the user's decision, such as whether to allow a training crawler, or whether to merge overlapping pages. Mark every proposed change to robots.txt, server rules or live content as needing the user's approval before anyone makes it.</p>
+</article>
+<aside>
+<div class="box"><h2>Install this skill</h2><pre><code>npx skills add asimcreative/answer-engine-skills --skill answer-engine-audit</code></pre><p>Or copy the <code>skills/answer-engine-audit</code> folder into your agent's skills folder.</p></div>
+<div class="box"><h2>On this page</h2><ul><li><a href="#questions-to-ask-before-starting">Questions to ask before starting</a></li><li><a href="#order-of-checks">Order of checks</a></li><li><a href="#scoring-sheet">Scoring sheet</a></li><li><a href="#traps">Traps</a></li><li><a href="#report-format">Report format</a></li></ul></div>
+<div class="box"><h2>More Answer Engine Skills</h2><ul><li><a href="../ai-bot-log-analysis/">AI Bot Log Analysis</a></li><li><a href="../ai-citation-tracking/">AI Citation Tracking</a></li><li><a href="../ai-crawler-robots-rules/">AI Crawler Robots Rules</a></li><li><a href="../ai-referral-analytics/">AI Referral Analytics</a></li><li><a href="../answer-first-rewrite/">Answer-First Rewrite</a></li><li><a href="../citable-statistics-page/">Citable Statistics Page</a></li><li><a href="../comparison-page-writer/">Comparison Page Writer</a></li><li><a href="../content-freshness-review/">Content Freshness Review</a></li><li><a href="../entity-identity-consistency/">Entity Identity Consistency</a></li><li><a href="../faq-block-writer/">FAQ Block Writer</a></li><li><a href="../json-ld-schema-builder/">JSON-LD Schema Builder</a></li><li><a href="../llms-txt-writer/">llms.txt Writer</a></li><li><a href="../product-page-answer-readiness/">Product Page Answer Readiness</a></li><li><a href="../question-demand-research/">Question Demand Research</a></li><li><a href="../raw-html-visibility-check/">Raw HTML Visibility Check</a></li><li><a href="../third-party-mention-audit/">Third-Party Mention Audit</a></li><li><a href="../wrong-ai-answer-correction/">Wrong AI Answer Correction</a></li></ul></div>
+</aside>
+</div>
+</main>
+<footer class="wrap">MIT license. Made by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a>. More: <a href="https://asimcreative.github.io/skills/">every agent skill in one list</a>, <a href="https://asimcreative.github.io/">all projects</a>.</footer>
+</body>
+</html>

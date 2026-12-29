@@ -1,0 +1,16 @@
+{
+  "name": "answer-engine-skills",
+  "description": "Getting cited by AI answer engines with answer-first pages, FAQ blocks, structured data and llms.txt. 18 skills.",
+  "owner": {
+    "name": "Muhammad Asim Saleem",
+    "url": "https://www.asimsaleem.dev"
+  },
+  "plugins": [
+    {
+      "name": "answer-engine-skills",
+      "source": "./",
+      "description": "Getting cited by AI answer engines with answer-first pages, FAQ blocks, structured data and llms.txt. 18 skills.",
+      "category": "productivity"
+    }
+  ]
+}
