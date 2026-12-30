@@ -1,10 +1,10 @@
 ---
 name: question-demand-research
-description: Collects the real questions customers ask, from search console queries, support tickets, sales calls, site search, forums and search suggestions, then clusters them and maps each cluster to one page that should answer it. Use when someone asks "what questions should our content answer", "find questions people ask about X", "build a question list for AEO", "what do customers ask before buying", or wants a content plan for answer engines grounded in evidence.
+description: Collects the real questions customers ask, from search console queries, support tickets, sales calls, site search, forums and search suggestions, then clusters them and maps each cluster to one page that should answer it. Use when someone asks "what questions should our content answer", "find questions people ask about X", "People Also Ask research", "question keyword research", "build a question list for AEO", "what do customers ask before buying", or wants a content plan for answer engines grounded in evidence.
 license: MIT
 ---
 
-# Question Demand Research
+# Customer Question Research for AEO Content Planning
 
 People type full questions into answer engines: "is a heat pump worth it in a cold climate", not "heat pump cost". Pages that answer those questions in the same words are easier for an engine to match. This skill builds a list of real questions from evidence the business already has, groups them, and assigns each group to one page.
 
@@ -15,7 +15,7 @@ Start with sources that come from real customers. Use public tools last, because
 1. **Support tickets and chat logs.** The most honest source. Ask the user for an export with personal data removed, or a summary from the support lead.
 2. **Sales and onboarding calls.** Ask the sales team for the ten questions they hear every week, word for word.
 3. **Site search logs.** What visitors type into the search box on the site. Queries with no result are content gaps.
-4. **Search console queries.** Filter for queries that start with or contain who, what, when, where, why, how, can, does, is, should, vs, best, cost. Long queries with impressions but few clicks often mean the page ranks but does not answer.
+4. **Search console queries.** Filter for queries that start with or contain who, what, when, where, why, how, can, does, is, should, vs, best, cost. Many search consoles accept a regular expression in the query filter, for example `^(who|what|when|where|why|how|can|does|is|should)\b` for queries that start with a question word; check the tool's regex syntax. Long queries with impressions but few clicks often mean the page ranks but does not answer, or that the answer is already shown on the results page. Very rare queries may be hidden from the report for privacy, so the list undercounts long questions.
 5. **Reviews of your product and competitors.** Complaints and confusions show what buyers wanted to know.
 6. **Public forums and Q&A sites** in the niche. Read threads, do not scrape against site terms.
 7. **Search suggestions and related questions** shown by search engines.

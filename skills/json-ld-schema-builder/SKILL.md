@@ -1,10 +1,10 @@
 ---
 name: json-ld-schema-builder
-description: Builds valid JSON-LD structured data for each page template (Article, BreadcrumbList, Organization, Person, Product, LocalBusiness, HowTo, FAQPage) as one connected graph with stable ids, matching what the page shows. Use when someone asks "add schema markup", "write JSON-LD for my blog", "structured data for articles", "fix schema errors", "connect Organization and Article schema", or wants machines to read who wrote a page, when, and about what.
+description: Builds valid JSON-LD structured data for each page template (Article, BreadcrumbList, Organization, Person, Product, LocalBusiness, HowTo, FAQPage) as one connected graph with stable ids, matching what the page shows. Use when someone asks "add schema markup", "write JSON-LD for my blog", "schema markup generator", "structured data for articles", "fix schema errors in Search Console", "connect Organization and Article schema", or wants machines to read who wrote a page, when, and about what.
 license: MIT
 ---
 
-# JSON-LD Schema Builder
+# JSON-LD Structured Data (Schema Markup) Builder
 
 Structured data tells a machine what a page is about in fixed terms: this is an article, written by this person, published by this organization, on this date, about this product. Search engines use it for rich results and to understand pages, and answer engines that read the HTML can use it too. It works only when it is accurate, valid and consistent across the site. This skill designs markup per template, not per page, so it stays correct as content grows.
 
@@ -23,7 +23,7 @@ Structured data tells a machine what a page is about in fixed terms: this is an 
 - **Person** for authors, on author pages, with `sameAs` links to their real profiles.
 - **Product** with `offers` for product pages. See `product-page-answer-readiness`.
 - **BreadcrumbList** for the page's position in the site.
-- **FAQPage** and **HowTo** only when the page truly is that content. Search engines have reduced the rich results for both, so do not add them for display alone.
+- **FAQPage** and **HowTo** only when the page truly is that content. In 2023 Google stopped showing HowTo rich results and limited FAQ rich results to a small group of authoritative sites, so do not add either for display alone. Check the current documentation before telling the user what will show.
 
 Use a type only when the page is mainly about that thing. A blog post that mentions a product is not a Product page.
 

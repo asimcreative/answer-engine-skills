@@ -1,10 +1,10 @@
 ---
 name: faq-block-writer
-description: Writes an FAQ section for a page from real customer questions, with short self-contained answers, sensible ordering, and FAQPage JSON-LD that matches the visible text word for word. Use when someone asks "add an FAQ to this page", "write FAQ schema", "FAQPage markup", "questions and answers section", "People Also Ask content", or wants a page to answer the follow-up questions answer engines pick up.
+description: Writes an FAQ section for a page from real customer questions, with short self-contained answers, sensible ordering, and FAQPage JSON-LD that matches the visible text word for word. Use when someone asks "add an FAQ to this page", "write FAQ schema", "FAQPage markup", "FAQ structured data example", "is FAQ schema still worth it", "People Also Ask content", or wants a page to answer the follow-up questions answer engines pick up.
 license: MIT
 ---
 
-# FAQ Block Writer
+# FAQ Section and FAQPage Schema Writer
 
 A good FAQ block answers the follow-up questions a reader has after the main content: costs, limits, exceptions, what happens if. Each answer is short and stands alone, which makes it easy for an answer engine to lift. A bad FAQ block repeats the page, invents questions nobody asks, or hides sales copy behind question marks. This skill writes the good kind and marks it up honestly.
 
@@ -62,7 +62,7 @@ FAQPage structured data must describe questions and answers that are visible on 
 
 The policy text is a hypothetical example. Put the block in a `<script type="application/ld+json">` tag in the server-rendered HTML.
 
-Set expectations with the user: Google limited FAQ rich results in search to a small set of authoritative sites in 2023, so most sites will not see the expandable FAQ display. The markup can still help machines read the page, but the visible, well-written answers matter more. Check the current search engine documentation before promising any display.
+Set expectations with the user: in August 2023 Google said it would show FAQ rich results mainly for well-known, authoritative government and health sites, so most sites will not see the expandable FAQ display. The markup can still help machines read the page, but the visible, well-written answers matter more. Check the current search engine documentation before promising any display.
 
 ## Visible HTML
 

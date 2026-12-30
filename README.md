@@ -1,6 +1,6 @@
-# Answer Engine Skills: 18 agent skills for getting cited by AI answer engines with answer-first pages, FAQ blocks, structured data and llms.txt
+# Answer Engine Skills: 18 agent skills for answer engine optimization (AEO) and getting your site cited in AI search, with answer-first pages, FAQ schema, JSON-LD, llms.txt and AI crawler rules
 
-**Answer Engine Skills is a free, open-source collection of 18 agent skills for getting a website read, understood and cited by AI answer engines. Each skill is a SKILL.md file that walks an agent through one real job, from crawler rules and answer-first rewrites to JSON-LD, llms.txt and citation tracking. They use the open Agent Skills format, so they work in Claude Code, Codex, Cursor and other agents.**
+**Answer Engine Skills is a free, open-source collection of 18 agent skills for answer engine optimization (AEO), also called generative engine optimization (GEO): getting a website read, understood and cited in AI search answers. Each skill is a SKILL.md file that walks an agent through one real job, from robots.txt rules for AI crawlers and answer-first rewrites to JSON-LD schema markup, llms.txt and AI citation tracking. They use the open Agent Skills format, so they work in Claude Code, Codex, Cursor and other agents.**
 
 [![CI](https://github.com/asimcreative/answer-engine-skills/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/answer-engine-skills/actions/workflows/ci.yml) [![Skills: 18](https://img.shields.io/badge/skills-18-0c6b4e.svg)](#all-18-skills) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
@@ -33,19 +33,19 @@ To install by hand, copy a folder from `skills/` into your agent's skills folder
 
 | Skill | What it does |
 | --- | --- |
-| [ai-bot-log-analysis](skills/ai-bot-log-analysis/SKILL.md) | Reads web server or CDN access logs to see which AI and search crawlers visit, which pages they fetch, what status codes they get, and whether the visitors are real bots or fakes using their names. |
-| [ai-citation-tracking](skills/ai-citation-tracking/SKILL.md) | Sets up a repeatable way to measure whether AI answer engines mention and cite a brand or site, using a fixed prompt set, scheduled sampling across engines, a results sheet and share-of-citation scores, with honest notes on how variable the answers are. |
-| [ai-crawler-robots-rules](skills/ai-crawler-robots-rules/SKILL.md) | Writes and reviews robots.txt rules for AI crawlers, separating bots that train models from bots that fetch pages for search answers, and checks that firewalls and CDN bot settings match the policy. |
-| [ai-referral-analytics](skills/ai-referral-analytics/SKILL.md) | Sets up web analytics to separate visits that come from AI assistants and answer engines, using referrer and UTM rules in a custom channel, and explains what the numbers can and cannot show, including hidden referrers and AI answers inside search results. |
+| [ai-bot-log-analysis](skills/ai-bot-log-analysis/SKILL.md) | Reads web server or CDN access logs to see which AI crawlers and search bots visit, which pages they fetch, what status codes they get, and whether each visitor is a real bot or a fake using its name. |
+| [ai-citation-tracking](skills/ai-citation-tracking/SKILL.md) | Sets up a repeatable way to measure whether AI answer engines mention and cite a brand or website, using a fixed prompt set, scheduled sampling across engines, a results sheet and share-of-citation scores, with honest notes on how much answers vary. |
+| [ai-crawler-robots-rules](skills/ai-crawler-robots-rules/SKILL.md) | Writes and reviews robots.txt rules for AI crawlers, separating bots that train models from bots that fetch pages for AI search answers, and checks that firewall and CDN bot settings match the policy. |
+| [ai-referral-analytics](skills/ai-referral-analytics/SKILL.md) | Sets up web analytics to separate visits that come from AI assistants and answer engines, using referrer and UTM rules in a custom channel group, and explains what the numbers can and cannot show, including hidden referrers and AI answers inside search results. |
 | [answer-engine-audit](skills/answer-engine-audit/SKILL.md) | Audits a website for how likely AI answer engines are to read, understand and cite it, covering crawler access, raw HTML, answer-first writing, structured data, entity facts and freshness, then ranks the fixes by effort and impact. |
 | [answer-first-rewrite](skills/answer-first-rewrite/SKILL.md) | Rewrites a page or section so the direct answer to the reader's question comes first, in one or two plain sentences that still make sense when quoted alone, followed by the detail, conditions and evidence. |
-| [citable-statistics-page](skills/citable-statistics-page/SKILL.md) | Turns a company's own data, survey or benchmark into a page others can cite, with one-sentence findings, a clear method, sample size, date range, limits, downloadable tables and Dataset markup, while protecting customer privacy. |
-| [comparison-page-writer](skills/comparison-page-writer/SKILL.md) | Plans and drafts fair comparison and "X vs Y" pages, "best option for" pages and alternatives pages that open with a direct verdict per use case, use a sourced comparison table, and state when each option is the better choice, including competitors. |
+| [citable-statistics-page](skills/citable-statistics-page/SKILL.md) | Turns a company's own data, survey or benchmark into an original research page others can cite, with one-sentence findings, a clear method, sample size, date range, limits, downloadable tables and Dataset markup, while protecting customer privacy. |
+| [comparison-page-writer](skills/comparison-page-writer/SKILL.md) | Plans and drafts fair comparison and "X vs Y" pages, "best tools for" pages and "alternatives to" pages that open with a direct verdict per use case, use a sourced comparison table, and state when each option is the better choice, including competitors. |
 | [content-freshness-review](skills/content-freshness-review/SKILL.md) | Runs a scheduled review of pages whose facts go out of date, such as prices, versions, laws, statistics and screenshots, updates them honestly with a visible date and change note, and sets dateModified only for real changes. |
 | [entity-identity-consistency](skills/entity-identity-consistency/SKILL.md) | Makes a business or person easy for answer engines to identify by aligning the name, description, founders, address, logo and profile links across the website, structured data, business listings, social profiles and public knowledge bases. |
 | [faq-block-writer](skills/faq-block-writer/SKILL.md) | Writes an FAQ section for a page from real customer questions, with short self-contained answers, sensible ordering, and FAQPage JSON-LD that matches the visible text word for word. |
 | [json-ld-schema-builder](skills/json-ld-schema-builder/SKILL.md) | Builds valid JSON-LD structured data for each page template (Article, BreadcrumbList, Organization, Person, Product, LocalBusiness, HowTo, FAQPage) as one connected graph with stable ids, matching what the page shows. |
-| [llms-txt-writer](skills/llms-txt-writer/SKILL.md) | Writes an llms.txt file for a website or documentation set, following the published llms.txt proposal, with a one-line summary, curated sections of links with notes, an Optional section, and clean Markdown copies of key pages where useful. |
+| [llms-txt-writer](skills/llms-txt-writer/SKILL.md) | Writes an llms.txt file for a website or documentation set, following the published llms.txt proposal, with a short summary, curated sections of links with notes, an Optional section, and clean Markdown copies of key pages where useful. |
 | [product-page-answer-readiness](skills/product-page-answer-readiness/SKILL.md) | Prepares e-commerce and SaaS product pages so answer engines can state the product's price, key specs, who it suits, availability, shipping and return terms correctly, using a plain-text summary, a specification table and Product JSON-LD with offers that match the page. |
 | [question-demand-research](skills/question-demand-research/SKILL.md) | Collects the real questions customers ask, from search console queries, support tickets, sales calls, site search, forums and search suggestions, then clusters them and maps each cluster to one page that should answer it. |
 | [raw-html-visibility-check](skills/raw-html-visibility-check/SKILL.md) | Checks whether a page's main text, headings, FAQ answers and JSON-LD are present in the raw HTML a crawler receives, before any script runs, and suggests rendering fixes for single-page apps and client-side frameworks. |
@@ -56,8 +56,8 @@ To install by hand, copy a folder from `skills/` into your agent's skills folder
 
 | Your problem | Skill |
 | --- | --- |
-| AI assistants never cite my site, and I do not know where to start | [answer-engine-audit](skills/answer-engine-audit/SKILL.md) |
-| I want to appear in AI search answers but not be used for model training | [ai-crawler-robots-rules](skills/ai-crawler-robots-rules/SKILL.md) |
+| AI assistants never mention or cite my site, and I do not know where to start | [answer-engine-audit](skills/answer-engine-audit/SKILL.md) |
+| I want my site in AI search answers but not used to train AI models | [ai-crawler-robots-rules](skills/ai-crawler-robots-rules/SKILL.md) |
 | Our page ranks, but the answer is buried and nobody quotes it | [answer-first-rewrite](skills/answer-first-rewrite/SKILL.md) |
 | An assistant keeps telling people our old price | [wrong-ai-answer-correction](skills/wrong-ai-answer-correction/SKILL.md) |
 | I need FAQ schema that matches the page and does not break the rules | [faq-block-writer](skills/faq-block-writer/SKILL.md) |
@@ -89,25 +89,29 @@ You can also name a skill yourself: "Use the answer-engine-audit skill."
 
 ## FAQ
 
-### What is answer engine optimization?
+### What is answer engine optimization (AEO)?
 
 Answer engine optimization (AEO) is the work of making pages easy for AI assistants and search answer panels to find, read, quote and cite. It builds on normal SEO: crawlable pages, clear answers near the top, accurate structured data, a consistent brand identity and up-to-date facts.
 
-### Does llms.txt help my site get cited by AI?
+### What is the difference between AEO, GEO and SEO?
 
-Nobody can promise that. llms.txt is a proposed convention, not a standard, and each answer engine decides whether to read it. It is most useful for documentation and developer sites, where agents benefit from a curated list of clean pages.
+SEO is the wider work of getting pages found and ranked in search engines. AEO and GEO (generative engine optimization) are newer names, often used for the same thing, for the part that focuses on being quoted and cited in AI-generated answers. Most of the work overlaps, and none of it replaces a crawlable, accurate site.
+
+### How do I get my website cited by AI search engines?
+
+Make sure AI search crawlers are allowed and not blocked by a firewall, put the main text in the raw HTML, answer each question in the first sentence under a matching heading, and keep facts consistent across your site and the pages others write about you. No one can guarantee a citation, so measure with a fixed prompt set over time.
 
 ### Should I block AI crawlers in robots.txt?
 
 It depends on what you want. Many vendors run separate bots for model training and for search answers, so you can often refuse training while still allowing search. Check each vendor's current crawler documentation before writing rules, and remember that blocking a search crawler removes you from that engine's answers.
 
+### Does llms.txt help my site get cited by AI?
+
+Nobody can promise that. llms.txt is a proposed convention, not a standard, and each answer engine decides whether to read it. It is most useful for documentation and developer sites, where agents benefit from a curated list of clean pages.
+
 ### Is FAQ schema still worth adding?
 
-Google limited FAQ rich results to a small set of authoritative sites in 2023, so most sites will not see the expandable display. Accurate FAQPage markup that matches visible questions can still help machines read the page, but the visible answers matter more than the markup.
-
-### How can I measure whether AI answer engines cite my site?
-
-Use a fixed set of real customer prompts, ask them the same way on a schedule across the engines your audience uses, and record mentions, linked citations and wrong facts. Pair that with an analytics channel for referrals from AI assistants, and keep in mind that both undercount.
+In 2023 Google limited FAQ rich results mainly to well-known government and health sites, so most sites will not see the expandable display. Accurate FAQPage markup that matches the visible questions can still help machines read the page, but the visible answers matter more than the markup.
 
 ### What are agent skills?
 

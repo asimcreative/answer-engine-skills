@@ -1,10 +1,10 @@
 ---
 name: entity-identity-consistency
-description: Makes a business or person easy for answer engines to identify by aligning the name, description, founders, address, logo and profile links across the website, structured data, business listings, social profiles and public knowledge bases. Use when someone asks "AI confuses us with another company", "our knowledge panel is wrong", "sameAs links", "brand entity SEO", "make AI know who we are", or has inconsistent names and addresses across the web.
+description: Makes a business or person easy for answer engines to identify by aligning the name, description, founders, address, logo and profile links across the website, structured data, business listings, social profiles and public knowledge bases. Use when someone asks "AI confuses us with another company", "our knowledge panel is wrong", "sameAs links", "brand entity SEO", "NAP consistency", "Organization schema for our brand", "make AI know who we are", or has inconsistent names and addresses across the web.
 license: MIT
 ---
 
-# Entity Identity Consistency
+# Brand Entity Consistency for AI Answers and Knowledge Panels
 
 Answer engines build a picture of a business or person from many sources. When the website says "Acme Heating Ltd", a directory says "Acme HVAC", the old address is still on a map listing and the social profile has a different founding year, the engine may merge the business with another one, or describe it wrongly. This skill finds every place the identity appears and brings them into line with one agreed fact sheet.
 
@@ -21,7 +21,7 @@ Founded (year), founders:
 Head office address and phone, exactly as written everywhere:
 Service area or countries:
 Website (canonical URL, with or without www):
-Logo URL (square, at least a few hundred pixels):
+Logo URL (a stable URL; check the search engine's current logo guidelines for size and format):
 Official profiles: LinkedIn, social accounts, app store pages, code hosting, business listings
 Key people and their roles:
 ```

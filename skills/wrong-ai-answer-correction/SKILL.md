@@ -1,10 +1,10 @@
 ---
 name: wrong-ai-answer-correction
-description: Handles an AI assistant or answer engine stating something false about a business, product or person, by recording the answer, tracing the likely source, fixing the owner's own pages first, asking third parties for corrections, and using the engine's feedback channel. Use when someone says "AI says we closed down", "the assistant gives our old price", "AI confuses us with another company", "wrong answer about my business in AI search", or wants a calm plan instead of a panic.
+description: Handles an AI assistant or answer engine stating something false about a business, product or person, by recording the answer, tracing the likely source, fixing the owner's own pages first, asking third parties for corrections, and using the engine's feedback channel. Use when someone says "AI says we closed down", "the assistant gives our old price", "AI confuses us with another company", "how to correct wrong information in AI answers", "AI Overview is wrong about my business", or wants a calm plan instead of a panic.
 license: MIT
 ---
 
-# Wrong AI Answer Correction
+# Fix Wrong AI Answers About Your Business
 
 An answer engine repeats what it found or learned. When it says the shop closed, quotes a price from three years ago, or mixes the business up with a namesake, there is usually a source behind the error: an old page, a stale listing, a forum post, a news story about a different company. Fixing the source is slow but lasting. Complaining to the engine alone is fast but often temporary. This skill does both, in the right order.
 
@@ -35,7 +35,7 @@ Classify the error:
 
 ## Fix in order
 
-1. **Own site.** Correct or remove the wrong fact everywhere it appears. Add the right fact in a plain sentence on the most relevant page, such as "We are open and trading at [address] since [year]". For a former product, add a short page that says it was discontinued and what replaced it, rather than deleting all trace.
+1. **Own site.** Correct or remove the wrong fact everywhere it appears. Add the right fact in a plain sentence on the most relevant page, such as "[Business] is open and has traded at [address] since [year]". For a former product, add a short page that says it was discontinued and what replaced it, rather than deleting all trace.
 2. **Own profiles and listings.** Update them to match the fact sheet from `entity-identity-consistency`.
 3. **Third-party sources.** Ask the site owner for a correction, briefly and politely, with evidence. Draft the message for the user to send. The agent does not send messages on the user's behalf without their OK.
 4. **The engine.** Most assistants and search engines have a feedback button on each answer and some have a form for reporting legal issues. Use the feedback option with a short factual note and a link to the correct page.

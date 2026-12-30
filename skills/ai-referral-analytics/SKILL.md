@@ -1,10 +1,10 @@
 ---
 name: ai-referral-analytics
-description: Sets up web analytics to separate visits that come from AI assistants and answer engines, using referrer and UTM rules in a custom channel, and explains what the numbers can and cannot show, including hidden referrers and AI answers inside search results. Use when someone asks "track traffic from AI", "AI referral traffic in analytics", "custom channel for AI assistants", "how many visitors come from Perplexity", or needs to report the value of answer engine work.
+description: Sets up web analytics to separate visits that come from AI assistants and answer engines, using referrer and UTM rules in a custom channel group, and explains what the numbers can and cannot show, including hidden referrers and AI answers inside search results. Use when someone asks "track traffic from AI", "AI referral traffic in GA4", "custom channel group for AI assistants", "how many visitors come from Perplexity", "regex for AI referrers", or needs to report the value of answer engine work.
 license: MIT
 ---
 
-# AI Referral Analytics
+# AI Referral Traffic Tracking in Web Analytics
 
 When a reader clicks a source link in an assistant's answer, the visit often arrives with a referrer from the assistant's domain, and some assistants also add a `utm_source` parameter that names them. Grouping these into one channel lets the owner see how much traffic answer engines send, which pages they send it to, and whether those visitors convert. This skill sets that up and keeps the report honest about its blind spots.
 
@@ -23,7 +23,7 @@ Write the confirmed list down with the date. New assistants appear, and domains 
 
 ## Build the channel
 
-Most analytics tools allow a custom channel or segment based on source rules. Put the AI rule above the default "Referral" rule, or the visits will be counted there first.
+Most analytics tools allow a custom channel group or segment based on source rules. Channels are usually checked from top to bottom and a visit goes to the first match, so put the AI rule above the default "Referral" rule, or the visits will be counted there first. A new channel group often applies only to reports from now on, or reprocesses history only in some tools; check the tool's documentation and tell the user before they compare months.
 
 A source rule is usually a regular expression. Build it from the confirmed list:
 
@@ -31,25 +31,28 @@ A source rule is usually a regular expression. Build it from the confirmed list:
 Channel name: AI assistants
 Condition: session source matches regex
   ^(.*\.)?(perplexity\.ai|assistant-one\.example|assistant-two\.example)$
-OR session source / utm_source matches regex
-  ^(perplexity|assistant-one|assistant-two)
+OR session source matches regex
+  ^(perplexity|assistant-one|assistant-two)$
 ```
 
-The `example` domains are placeholders for the domains found in step 1.
+The `example` domains are placeholders for the domains found in step 1. In many tools the session source already holds the `utm_source` value when one is present, otherwise the referrer domain, so one field covers both. Some tools match regex against the whole value and some against any part of it; keep the `^` and `$` anchors either way. Test the regex on the real source list before saving it.
 
 For sites that log visits on the server, the same rule can run there. A small function keeps the logic in one place:
 
 ```js
 const AI_SOURCES = ['perplexity.ai'];
 
-export function isAiReferral(referrer, utmSource = '') {
+export function isAiReferral(referrer, utmSource) {
   let host = '';
   try { host = new URL(referrer).hostname.toLowerCase(); } catch { host = ''; }
+  const utm = String(utmSource ?? '').toLowerCase();
   const byHost = AI_SOURCES.some((d) => host === d || host.endsWith(`.${d}`));
-  const byUtm = AI_SOURCES.some((d) => utmSource.toLowerCase().startsWith(d.split('.')[0]));
+  const byUtm = AI_SOURCES.some((d) => utm === d || utm === d.split('.')[0]);
   return byHost || byUtm;
 }
 ```
+
+It matches `www.perplexity.ai` but not `notperplexity.ai`, and it does not crash on an empty referrer or a missing `utm_source`. Exact matching on the UTM value avoids counting a campaign such as `perplexity-newsletter` as assistant traffic.
 
 ## What the report will miss
 

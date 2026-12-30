@@ -1,10 +1,10 @@
 ---
 name: content-freshness-review
-description: Runs a scheduled review of pages whose facts go out of date, such as prices, versions, laws, statistics and screenshots, updates them honestly with a visible date and change note, and sets dateModified only for real changes. Use when someone asks "update old blog posts", "content refresh plan", "our AI answers show old prices", "when should I change dateModified", "content decay", or wants a repeatable process for keeping cited pages current.
+description: Runs a scheduled review of pages whose facts go out of date, such as prices, versions, laws, statistics and screenshots, updates them honestly with a visible date and change note, and sets dateModified only for real changes. Use when someone asks "update old blog posts", "content refresh plan", "content audit for outdated pages", "AI answers show our old prices", "when should I change dateModified", "content decay", or wants a repeatable process for keeping cited pages current.
 license: MIT
 ---
 
-# Content Freshness Review
+# Content Refresh Plan: Keep Old Pages Accurate and Current
 
 Answer engines that quote an old price, a retired feature or last year's rule send readers away annoyed, and the page that supplied the fact loses trust. Many engines also prefer recent sources for time-sensitive questions. This skill sets up a review cycle that finds stale facts before customers do, fixes them, and shows the update honestly.
 
@@ -39,7 +39,7 @@ URL | Stale-risk tags | Interval | Last reviewed | Next due | Owner | Source to 
 ## Decide the outcome
 
 - **No change needed.** Record the review date in the sheet. Do not change the visible date or `dateModified`.
-- **Small corrections** (a fixed link, a typo). Fix them. Changing the date is optional; many sites leave it.
+- **Small corrections** (a fixed link, a typo). Fix them and leave the visible "Updated" date and `dateModified` alone. Bumping the date for a typo tells readers and engines the facts changed when they did not.
 - **Meaningful update** (new prices, changed steps, new section). Update the content, change the visible "Updated" date, update `dateModified` in the structured data, and add a one-line change note at the bottom: "Updated 2025-06-02: prices for plan B changed, step 4 now uses the new settings menu."
 - **Outdated beyond repair.** Merge into a better page and redirect, or mark it clearly as archived with the date it describes. Ask the user before deleting or redirecting any page.
 

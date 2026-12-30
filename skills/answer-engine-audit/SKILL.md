@@ -1,10 +1,10 @@
 ---
 name: answer-engine-audit
-description: Audits a website for how likely AI answer engines are to read, understand and cite it, covering crawler access, raw HTML, answer-first writing, structured data, entity facts and freshness, then ranks the fixes by effort and impact. Use when someone asks "why does AI never cite my site", "audit my site for AI search", "AEO audit", "GEO audit", "are we ready for AI Overviews", or wants a prioritized plan before rewriting pages.
+description: Audits a website for how likely AI answer engines are to read, understand and cite it, covering crawler access, raw HTML, answer-first writing, structured data, entity facts and freshness, then ranks the fixes by effort and impact. Use when someone asks "why does AI never cite my site", "audit my site for AI search", "AEO audit", "GEO audit", "AI SEO checklist", "how to get cited in AI Overviews", "are we ready for AI search", or wants a prioritized plan before rewriting pages.
 license: MIT
 ---
 
-# Answer Engine Audit
+# AEO Audit: Can AI Answer Engines Read and Cite Your Site?
 
 An answer engine fetches pages, pulls out passages that answer a question, and shows a short answer with a few source links. A page gets cited when the engine can reach it, can read its text, finds a passage that answers the question cleanly, and trusts the source enough to name it. This skill checks each of those links in the chain in order, because a fix further down the chain is wasted while an earlier link is broken.
 
@@ -24,7 +24,7 @@ Work top to bottom. Stop and report early if a blocking problem shows up in step
 
 1. **Reachable.** Read `/robots.txt`. List every rule that applies to search crawlers and to AI crawlers. Check that key pages return status 200 without a login, a cookie wall, or a bot challenge page. See the `ai-crawler-robots-rules` skill for the rule details.
 2. **Readable in raw HTML.** Fetch each key page without running scripts and confirm the main answer text is in the response. Pages that render content only in the browser are often invisible to crawlers that do not execute scripts. See `raw-html-visibility-check`.
-3. **Indexed.** For search-engine answer features, a page usually has to be in that engine's normal index first. Check search console coverage for the key pages if the user can share it.
+3. **Indexed and quotable.** For search-engine answer features, a page usually has to be in that engine's normal index and allowed to show a snippet. Check search console coverage for the key pages if the user can share it, and look for `noindex`, `nosnippet`, a small `max-snippet` value or `data-nosnippet` on the answer text. Each of these can stop the page from being quoted even when it ranks.
 4. **Answerable.** For each target question, find the passage on the page that answers it. Score it: is there a direct answer in the first two sentences under a clear heading, or is the answer spread over several paragraphs?
 5. **Structured.** Check JSON-LD on each template type. Is it valid, does it describe what is visible on the page, and does it name the organization and author consistently?
 6. **Trusted.** Is there a clear author or organization, an about page, contact details, sources for claims, and a visible date for time-sensitive content?

@@ -1,10 +1,10 @@
 ---
 name: ai-citation-tracking
-description: Sets up a repeatable way to measure whether AI answer engines mention and cite a brand or site, using a fixed prompt set, scheduled sampling across engines, a results sheet and share-of-citation scores, with honest notes on how variable the answers are. Use when someone asks "track AI citations", "are we mentioned in AI answers", "measure AI visibility", "share of voice in AI search", "AEO reporting", or wants a baseline before and after content changes.
+description: Sets up a repeatable way to measure whether AI answer engines mention and cite a brand or website, using a fixed prompt set, scheduled sampling across engines, a results sheet and share-of-citation scores, with honest notes on how much answers vary. Use when someone asks "track AI citations", "does AI mention my brand", "are we mentioned in AI answers", "measure AI visibility", "AI share of voice", "LLM brand monitoring", "AEO reporting", or wants a baseline before and after content changes.
 license: MIT
 ---
 
-# AI Citation Tracking
+# AI Citation Tracking: Measure How Often AI Answers Mention Your Brand
 
 Answer engines do not publish a ranking report. Answers change with wording, location, account history, model version and time. A single question asked once tells you very little. This skill builds a small, fixed sample that is asked the same way on a schedule, so changes over time mean something.
 
@@ -45,6 +45,8 @@ Save a copy or screenshot of each answer with the date. Answers cannot be fetche
 - **Cited pages:** which URLs get cited. Pages that never appear for their target prompts are rewrite candidates.
 
 With a small sample, a change of a few runs is noise. Report the counts next to the percentages, and do not claim a trend from one round.
+
+Worked example with hypothetical numbers: 30 prompts, 3 runs each, on 2 engines gives 180 runs. The brand is named in 45 runs, so the mention rate is 45 / 180 = 25%. A page of the site is linked in 18 runs, so the citation rate is 18 / 180 = 10%. In those runs there were 60 citations to the brand and its named competitors, 18 of them to the site, so the share of citation is 18 / 60 = 30%. If next round the mention rate is 27% (49 of 180), that is 4 more runs, well within normal run-to-run variation. Repeated runs of the same prompt are not independent, so do not treat 180 runs as 180 separate samples when judging a change.
 
 ## Link to actions
 

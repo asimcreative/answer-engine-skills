@@ -1,10 +1,10 @@
 ---
 name: raw-html-visibility-check
-description: Checks whether a page's main text, headings, FAQ answers and JSON-LD are present in the raw HTML a crawler receives, before any script runs, and suggests rendering fixes for single-page apps and client-side frameworks. Use when someone asks "can AI bots read my React site", "is my content visible without JavaScript", "why is my page empty to crawlers", "server-side rendering for SEO", or sees AI answers ignore content that loads with scripts.
+description: Checks whether a page's main text, headings, FAQ answers and JSON-LD are present in the raw HTML a crawler receives, before any script runs, and suggests rendering fixes for single-page apps and client-side frameworks. Use when someone asks "can AI bots read my React site", "do AI crawlers run JavaScript", "is my content visible without JavaScript", "why is my page empty to crawlers", "server-side rendering for SEO", or sees AI answers ignore content that loads with scripts.
 license: MIT
 ---
 
-# Raw HTML Visibility Check
+# Can AI Crawlers See Your Content? Raw HTML and JavaScript Check
 
 A browser runs scripts and then shows the page. Many crawlers do not. Google's main crawler renders scripts, often with a delay, but crawlers that feed other answer engines have been reported to read only the HTML the server sends. The safe assumption is that any text missing from the raw HTML may be invisible to some engine. This skill tests that and points to the cheapest fix.
 
@@ -21,8 +21,10 @@ Fetch the page without a browser. Send a plain user agent and no cookies:
 ```bash
 curl -sL -A "Mozilla/5.0 (compatible; raw-check/1.0)" "https://www.example.com/page" -o raw.html
 wc -c raw.html
-grep -c "<h2" raw.html
+grep -o "<h2" raw.html | wc -l
 ```
+
+Use `grep -o ... | wc -l` rather than `grep -c`: `grep -c` counts matching lines, and minified HTML is often one long line, so it would report 1 however many headings there are.
 
 Then check for the exact sentences that matter. Pick the first sentence of the main answer, one FAQ answer, the price, and the author name:
 
@@ -38,7 +40,7 @@ Also check:
 - JSON-LD `<script type="application/ld+json">` blocks are in the raw HTML. Markup injected later by a tag manager may never be seen by some crawlers.
 - Internal links are real `<a href>` elements. Links that only work through click handlers are not followed.
 - The response is the page, not a bot challenge, cookie wall or "enable JavaScript" message.
-- The status code is 200. Run `curl -s -o /dev/null -w "%{http_code}\n" URL` to see it.
+- The status code is 200. Run `curl -sL -o /dev/null -w "%{http_code} %{url_effective}\n" URL` to see the final code and where redirects end. Without `-L` you see only the first response, which may be a 301.
 
 A quick comparison: save the rendered HTML from the browser's developer tools and compare word counts. If the rendered page has far more words than `raw.html`, content depends on scripts.
 
@@ -58,6 +60,7 @@ Recommend one fix with the reason. Changes to the build or hosting need the user
 - Lazy-loaded text that appears only on scroll. Crawlers do not scroll.
 - Geolocation or A/B testing that serves crawlers a different version. Check from more than one region if the site does this.
 - Images of text, such as a pricing table saved as a picture. Engines cannot quote it reliably. Use real HTML tables.
+- False "MISSING" results. The raw HTML may encode characters (`&amp;`, `&#39;`, `&nbsp;`) or split a sentence across tags, so an exact phrase search fails even though the text is there. Search for a shorter run of plain words before reporting a gap.
 
 ## Report
 

@@ -1,10 +1,10 @@
 ---
 name: product-page-answer-readiness
-description: Prepares e-commerce and SaaS product pages so answer engines can state the product's price, key specs, who it suits, availability, shipping and return terms correctly, using a plain-text summary, a specification table and Product JSON-LD with offers that match the page. Use when someone asks "make product pages show in AI shopping answers", "Product schema", "AI says the wrong price", "optimize product page for AI", or sells products that assistants recommend or compare.
+description: Prepares e-commerce and SaaS product pages so answer engines can state the product's price, key specs, who it suits, availability, shipping and return terms correctly, using a plain-text summary, a specification table and Product JSON-LD with offers that match the page. Use when someone asks "make product pages show in AI shopping answers", "Product schema markup", "AI says the wrong price", "optimize product page for AI search", "ecommerce AEO", or sells products that assistants recommend or compare.
 license: MIT
 ---
 
-# Product Page Answer Readiness
+# Product Page Optimization for AI Shopping Answers
 
 When someone asks an assistant "what is a good quiet dishwasher under a certain budget", the answer is built from product facts the engine could read: name, price, key specs, who it suits, ratings and stock. Product pages often hide those facts in images, tabs that load on click, or scripts. This skill puts the facts in readable text and in matching structured data, so the engine can state them correctly.
 
@@ -53,7 +53,7 @@ Add, near the top and in the server-rendered HTML:
 }
 ```
 
-The product, identifiers and price are placeholders. Generate this block from the same data that fills the visible page, so they can never disagree. Search engines also support return policy and shipping details in markup; check their current documentation for the exact properties before adding them.
+The product, identifiers and price are placeholders. Generate this block from the same data that fills the visible page, so they can never disagree. Write the price with a dot as the decimal separator and no currency symbol or thousands separator, and use a three-letter ISO 4217 currency code. Never put a made-up GTIN in real markup: leave the property out if the product has none. Search engines also support return policy and shipping details in markup; check their current documentation for the exact properties before adding them.
 
 ## Consistency checks
 
