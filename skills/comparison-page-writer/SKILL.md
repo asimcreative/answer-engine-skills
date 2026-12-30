@@ -1,10 +1,10 @@
 ---
 name: comparison-page-writer
-description: Plans and drafts fair comparison and "X vs Y" pages, "best option for" pages and alternatives pages that open with a direct verdict per use case, use a sourced comparison table, and state when each option is the better choice, including competitors. Use when someone asks "write a comparison page", "X vs Y article", "alternatives to competitor", "which is better for", or wants to be cited when people ask an answer engine to compare options.
+description: Plans and drafts fair comparison and "X vs Y" pages, "best tools for" pages and "alternatives to" pages that open with a direct verdict per use case, use a sourced comparison table, and state when each option is the better choice, including competitors. Use when someone asks "write a comparison page", "X vs Y article", "competitor comparison page", "alternatives to [competitor]", "best software for", "which is better for", or wants to be cited when people ask an answer engine to compare options.
 license: MIT
 ---
 
-# Comparison Page Writer
+# X vs Y Comparison and Alternatives Page Writer
 
 "Which is better, A or B?" is one of the most common questions people put to answer engines, and the engines tend to quote pages that give a clear, balanced verdict with evidence. A comparison page that only praises its own product reads as an advert and is easy to pass over. This skill writes comparisons that a neutral reader would find fair, which is also what makes them worth citing.
 

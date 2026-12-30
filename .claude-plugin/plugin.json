@@ -1,7 +1,7 @@
 {
   "name": "answer-engine-skills",
   "version": "1.0.0",
-  "description": "Getting cited by AI answer engines with answer-first pages, FAQ blocks, structured data and llms.txt. 18 skills.",
+  "description": "Answer engine optimization (AEO) and getting your site cited in AI search, with answer-first pages, FAQ schema, JSON-LD, llms.txt and AI crawler rules. 18 skills.",
   "author": {
     "name": "Muhammad Asim Saleem",
     "url": "https://www.asimsaleem.dev"

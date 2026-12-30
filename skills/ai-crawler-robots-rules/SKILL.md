@@ -1,10 +1,10 @@
 ---
 name: ai-crawler-robots-rules
-description: Writes and reviews robots.txt rules for AI crawlers, separating bots that train models from bots that fetch pages for search answers, and checks that firewalls and CDN bot settings match the policy. Use when someone asks "should I block GPTBot", "allow AI search but block training", "robots.txt for AI bots", "why can't Perplexity see my site", or wants a written crawler policy before changing anything.
+description: Writes and reviews robots.txt rules for AI crawlers, separating bots that train models from bots that fetch pages for AI search answers, and checks that firewall and CDN bot settings match the policy. Use when someone asks "should I block GPTBot", "how to block AI crawlers in robots.txt", "allow AI search but block training", "robots.txt for AI bots", "what is Google-Extended", "why can't Perplexity see my site", or wants a written crawler policy before changing anything.
 license: MIT
 ---
 
-# AI Crawler Robots Rules
+# robots.txt for AI Crawlers: Allow AI Search, Block Training
 
 Most AI vendors now run more than one bot. One kind collects pages to train models. Another kind builds a search index that answers are drawn from. A third kind fetches a page live because a user asked about it. Blocking all of them removes the site from AI answers. Allowing all of them may hand content to training the owner never agreed to. This skill turns the owner's choice into a short, tested robots.txt policy.
 
@@ -71,7 +71,7 @@ Live-fetch agents that have no group of their own fall under the `*` group here,
 
 robots.txt is often fine while the server blocks the bot anyway. Check:
 
-- CDN or host bot settings. Many have a one-click "block AI bots" switch that overrides robots.txt.
+- CDN or host bot settings. Many have a one-click "block AI bots" switch that blocks those bots at the edge whatever robots.txt says. Some also offer a managed robots.txt that rewrites the served file, so the file in the code is not the file bots get.
 - Web application firewall rules and rate limits that return 403 or 429 to unfamiliar agents.
 - Bot challenge pages (a script or puzzle) that a crawler cannot pass.
 - Server logs for each token: status codes over the last two weeks. See `ai-bot-log-analysis`.
@@ -82,6 +82,8 @@ robots.txt is often fine while the server blocks the bot anyway. Check:
 - A `Disallow: /` under `User-agent: *` blocks every bot without its own group, including new search crawlers.
 - Blocking a page in robots.txt does not remove it from an index. Removal needs `noindex` on a crawlable page, or the engine's removal tool.
 - Trailing slashes and case matter: `/Blog` and `/blog/` are different paths.
+- Rules are prefix matches. `Disallow: /search` also blocks `/search-tips/` and `/searchlight.html`. Use `Disallow: /search/` or `Disallow: /search?` (or `$` to end a pattern, where the crawler supports it) when only the search results should be blocked.
+- The served file must be at the root of each host. `https://shop.example.com/robots.txt` and `https://www.example.com/robots.txt` are separate files, and a robots.txt that returns 5xx can make some crawlers stop crawling the whole host for a while.
 - Copying a long list of tokens from a blog post. Many lists include fake or retired names. Use vendor documents only.
 
 ## Before shipping

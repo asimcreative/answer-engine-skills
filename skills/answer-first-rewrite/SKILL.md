@@ -1,10 +1,10 @@
 ---
 name: answer-first-rewrite
-description: Rewrites a page or section so the direct answer to the reader's question comes first, in one or two plain sentences that still make sense when quoted alone, followed by the detail, conditions and evidence. Use when someone asks "make this page answer-first", "rewrite for featured snippets", "write so AI can quote it", "our answer is buried", "inverted pyramid", or has a page that ranks but is never quoted in AI answers.
+description: Rewrites a page or section so the direct answer to the reader's question comes first, in one or two plain sentences that still make sense when quoted alone, followed by the detail, conditions and evidence. Use when someone asks "make this page answer-first", "rewrite for featured snippets", "write content AI can quote", "how to write for AI Overviews", "our answer is buried", "inverted pyramid", or has a page that ranks but is never quoted in AI answers.
 license: MIT
 ---
 
-# Answer-First Rewrite
+# Answer-First Content Rewrite for AI Answers and Featured Snippets
 
 An answer engine lifts a passage and shows it next to a link. It prefers a passage that answers the question on its own, without needing the paragraphs around it. Many pages open with history, a story or a sales pitch and reach the answer in paragraph five. This skill moves the answer to the top and makes each section quotable, without stripping out the nuance a careful reader needs.
 
@@ -57,7 +57,7 @@ The numbers in the example are hypothetical. Every real number must come from th
 - One idea per sentence. Short sentences survive quoting.
 - Put the number, the unit and the condition together: "up to 30 days for unused items", not "30 days" in one sentence and "unused" two sentences later.
 - Remove references that break when lifted out: "as mentioned above", "see below", "this one".
-- Define terms the first time: "A pip is the smallest standard price move of a currency pair."
+- Define terms the first time: "A working day means Monday to Friday, not counting public holidays."
 - State limits honestly. "Usually", "in most cases" and "depends on" are fine when true, as long as the main answer still comes first.
 - Use lists for steps and tables for comparisons. Do not hide a list inside a paragraph.
 

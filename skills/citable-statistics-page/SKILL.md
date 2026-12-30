@@ -1,10 +1,10 @@
 ---
 name: citable-statistics-page
-description: Turns a company's own data, survey or benchmark into a page others can cite, with one-sentence findings, a clear method, sample size, date range, limits, downloadable tables and Dataset markup, while protecting customer privacy. Use when someone asks "publish our survey results", "create a statistics page", "original research for links and AI citations", "benchmark report page", "data study", or wants numbers that journalists and answer engines can quote correctly.
+description: Turns a company's own data, survey or benchmark into an original research page others can cite, with one-sentence findings, a clear method, sample size, date range, limits, downloadable tables and Dataset markup, while protecting customer privacy. Use when someone asks "publish our survey results", "create a statistics page", "original research for backlinks and AI citations", "benchmark report page", "data study", "industry report", or wants numbers that journalists and answer engines can quote correctly.
 license: MIT
 ---
 
-# Citable Statistics Page
+# Original Research and Statistics Page That Others Can Cite
 
 Answer engines and writers look for a source when they state a number. A page that gives a clear finding, says exactly how it was measured, and is easy to quote becomes that source. A page with a big headline number and no method gets ignored by careful writers, or quoted wrongly by careless ones. This skill builds the careful kind from data the user really has.
 
@@ -31,6 +31,8 @@ Each finding is one sentence that carries its own context:
 
 (Those numbers illustrate the shape only.)
 
+Show the calculation behind each finding, for the user and in the method notes: 769 of 1,240 respondents is 769 / 1,240 = 62.0%, which rounds to 62%. If only 1,100 of the 1,240 answered that question, the same 769 is 69.9% of those who answered, so the page must say which base it uses.
+
 Rules:
 
 - Population, place and date in the sentence or in the heading right above it.
@@ -42,7 +44,7 @@ Rules:
 ## Page layout
 
 1. **Headline finding** in one sentence, then three to seven key findings as a list.
-2. **Method box:** what, who, how many, when, how selected, margin of error if the method supports one, who ran it.
+2. **Method box:** what, who, how many, when, how selected, who ran it. A margin of error only has its usual meaning for a random probability sample. For an opt-in, panel or newsletter survey, do not print one; say it is a non-random sample and describe who took part.
 3. **Charts with text.** Every chart has a sentence stating its main point and an HTML table of the same numbers. Engines cannot read numbers inside an image reliably.
 4. **Limits:** what the data cannot tell you.
 5. **Download:** CSV of the aggregate tables, under a stated licence, and a suggested citation line.
@@ -57,6 +59,28 @@ Example Retail Co, "Shipping Complaints Survey 2025", published 2025-04-10, http
 ## Markup
 
 Use Dataset markup for the downloadable data, with name, description, dates, licence, creator and the download URL. Validate it like any other structured data. Keep the Article or Report markup for the page itself if the site uses it.
+
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "Shipping Complaints Survey 2025",
+  "description": "Aggregate answers from an online survey of small online retailers about customer complaints, collected in March 2025.",
+  "creator": { "@type": "Organization", "name": "Example Retail Co", "url": "https://www.example.com/" },
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "temporalCoverage": "2025-03-01/2025-03-31",
+  "spatialCoverage": "United Kingdom and Ireland",
+  "distribution": [
+    {
+      "@type": "DataDownload",
+      "encodingFormat": "text/csv",
+      "contentUrl": "https://www.example.com/research/shipping-2025/tables.csv"
+    }
+  ]
+}
+```
+
+Every value is a placeholder. The licence is the user's choice; ask which one before filling it in.
 
 ## Traps
 

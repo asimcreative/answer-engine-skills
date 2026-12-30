@@ -1,10 +1,10 @@
 ---
 name: third-party-mention-audit
-description: Finds and reviews what other sites say about a brand, such as review sites, directories, comparison lists, forums, news and partner pages, which answer engines often cite instead of the brand's own site, then plans fair, consent-based fixes and earned mentions. Use when someone asks "what do other sites say about us", "AI cites review sites instead of us", "get listed in best-of lists", "off-site AEO", "brand mentions audit", or wants to improve how the web describes them without spam.
+description: Finds and reviews what other sites say about a brand, such as review sites, directories, comparison lists, forums, news and partner pages, which answer engines often cite instead of the brand's own site, then plans fair, consent-based fixes and earned mentions. Use when someone asks "what do other sites say about us", "AI cites review sites instead of us", "how to get listed in best-of lists", "off-site AEO", "brand mentions audit", "unlinked brand mentions", or wants to improve how the web describes them without spam.
 license: MIT
 ---
 
-# Third-Party Mention Audit
+# Brand Mentions Audit: What Review Sites, Lists and Forums Say About You
 
 For questions like "is this company any good" or "best tools for X", answer engines often cite pages the brand does not own: reviews, roundups, forums, directories and news. The brand's own site matters, but the outside picture matters as much. This skill maps that picture, fixes what is wrong, and finds honest ways to be included where the brand belongs.
 
